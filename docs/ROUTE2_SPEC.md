@@ -82,5 +82,5 @@ Confirmed in `m0tral/MiWatchLuaWatchfaces/MiBand9Pro/ImageBarTest/ImageBarTest.f
   - `timeHour` (`0x1108`), `timeMinute` (`0x1110`), `timeSecond` (`0x1118`), `dateMonth` (`0x1210`), `dateDay` (`0x1218`), `dateWeek` (`0x1220`)
 
 **Conclusion:**
-- The current `generate_watchface.py` produces a **Phase 2 Draft `.bin`** using pure XML widgets (`GTA6_Draft.bin`) for immediate visual/size/AOD verification.
-- Implementing full **Route 2** (hysteresis + Stress `inSight` + `#tapWantedArea` tap override + 15s auto-return) on physical Mi Band 9 Pro hardware is **feasible and requires the EasyFace-packed Lua runtime (`app/lua/main.lua`)** in the final release phase.
+- `generate_watchface.py` produces the pure-XML release `.bin` (`GTA6_ViceCity_Band9Pro_v1.2.bin`) using `Shape="30/31/32/42"` widgets and HR-zone thresholds for reliable physical watch installation.
+- Implementing full **Route 2** (hysteresis + Stress `inSight` + `#tapWantedArea` tap override + 15s auto-return) on physical Mi Band 9 Pro hardware requires the EasyFace-packed Lua runtime (`app/lua/main.lua`), which remains deferred because the offline `EasyFace_Gen2_CompilerV451\Compiler.exe` CLI does not bundle `luac`.

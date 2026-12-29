@@ -2,8 +2,8 @@
 """
 Parameter-driven asset & .fprj generator for the GTA 6 Xiaomi Smart Band 9 Pro (336x480) watchface.
 Reads layout, colors, and data bindings from theme.json, generates 4x supersampled PNG sprites
-into build/src/images/ and build/src/AOD/images/, emits .fprj XMLs, compiles build/output/GTA6_Draft.bin
-via build_watchface.py, and renders build/output/draft_composite_check.png for visual inspection.
+into build/src/images/ and build/src/AOD/images/, emits .fprj XMLs, compiles build/output/GTA6_ViceCity_Band9Pro_v1.2.bin
+via build_watchface.py, exports build/release/, and renders build/output/release_composite_check.png for visual inspection.
 """
 from __future__ import annotations
 
@@ -887,7 +887,6 @@ def build_project(cfg: dict) -> tuple[Path, Path, Path]:
     )
 
     comp_night.save(out_dir / "release_composite_check.png")
-    comp_night.save(out_dir / "draft_composite_check.png")
     preview_r = round(dev["radius"] * dev["preview_width"] / dev["width"])
     apply_rounded_screen(comp_night.resize((dev["preview_width"], dev["preview_height"]), Image.Resampling.LANCZOS), preview_r, border_alpha=32).quantize(colors=128, method=Image.Quantize.FASTOCTREE, dither=Image.Dither.NONE).convert("RGBA").save(imgs / "preview.png")
 
@@ -1017,7 +1016,6 @@ def build_project(cfg: dict) -> tuple[Path, Path, Path]:
         up2 = im_s.resize((dev["width"] * 2, dev["height"] * 2), Image.Resampling.LANCZOS)
         apply_rounded_screen(up2, dev["radius"] * 2, border_alpha=36).save(p2x)
         sha_lines.append(f"{hashlib.sha256(p1x.read_bytes()).hexdigest()}  {p1x.name}")
-        sha_lines.append(f"{hashlib.sha256(p2x.read_bytes()).hexdigest()}  {p2x.name}")
 
     (rel_dir / "SHA256SUMS.txt").write_text("\n".join(sha_lines) + "\n", encoding="utf-8")
     return bin_path, info_path, out_dir / "release_composite_check.png"
