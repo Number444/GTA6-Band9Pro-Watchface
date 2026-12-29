@@ -54,12 +54,12 @@
       letter-spacing: -0.02em;
       text-shadow: 0 2px 4px rgba(0, 0, 0, 0.94), 0 0 1.5px rgba(0, 0, 0, 0.98);
     }
-    /* Exact Fig 5 ($15,150 / $700) chunky blocky pure white numerals */
+    /* Exact Fig 5 ($15,150 / $700) ultra-chunky blocky condensed pure white numerals */
     .gta-cash {
-      font-family: "Arial Black", "Bahnschrift", "Segoe UI Black", "Segoe UI", sans-serif;
-      font-weight: 900;
+      font-family: "Impact", "Bahnschrift", "Arial Narrow", sans-serif;
+      font-weight: 400;
       font-variant-numeric: tabular-nums;
-      letter-spacing: -0.03em;
+      letter-spacing: 0.015em;
       text-shadow: 0 2px 3px rgba(0, 0, 0, 0.96), 0 0 1px rgba(0, 0, 0, 0.98);
     }
     .gta-shadow {
@@ -242,7 +242,7 @@
         <!-- 9 One-Click Scenario Presets -->
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5">
           <div class="flex items-center justify-between">
-            <h2 class="text-sm font-semibold">一键实机场景预设（9 种完整状态）</h2>
+            <h2 class="text-sm font-semibold">一键实机场景预设（8 种完整状态）</h2>
             <span class="text-[11px] text-[var(--muted-foreground)]">也可直接点击左侧表盘区域交互</span>
           </div>
           <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5 text-xs">
@@ -250,14 +250,13 @@
             <button data-preset="blue_circles" class="preset-btn px-2.5 py-1.5 rounded-md border text-left transition-colors cursor-pointer">② 双蓝圈搜索 (2★ 白星)</button>
             <button data-preset="red_circles_sight" class="preset-btn px-2.5 py-1.5 rounded-md border text-left transition-colors cursor-pointer">③ 红蓝双闪·目击 (4★ 白星)</button>
             <button data-preset="red_circles_lost" class="preset-btn px-2.5 py-1.5 rounded-md border text-left transition-colors cursor-pointer">④ 纯红双圆·脱离 (4★ 白星)</button>
-            <button data-preset="red_zone_in" class="preset-btn px-2.5 py-1.5 rounded-md border text-left transition-colors cursor-pointer">⑤ 红块·区内有线索 (5★ 红实)</button>
-            <button data-preset="red_zone_hollow" class="preset-btn px-2.5 py-1.5 rounded-md border text-left transition-colors cursor-pointer">⑥ 红块·区内无线索 (5★ 红空)</button>
-            <button data-preset="red_zone_out" class="preset-btn px-2.5 py-1.5 rounded-md border text-left transition-colors cursor-pointer">⑦ 红块·已出区 (0★ 巡逻仍在)</button>
-            <button data-preset="low_alert" class="preset-btn px-2.5 py-1.5 rounded-md border text-left transition-colors cursor-pointer">⑧ 低血/空体力/空专注</button>
-            <button data-preset="aod" class="preset-btn px-2.5 py-1.5 rounded-md border text-left transition-colors cursor-pointer">⑨ AOD 息屏 (1.86% OPR)</button>
+            <button data-preset="red_zone_in" class="preset-btn px-2.5 py-1.5 rounded-md border text-left transition-colors cursor-pointer">⑤ 红块·有线索 (5★ 红实)</button>
+            <button data-preset="red_zone_hollow" class="preset-btn px-2.5 py-1.5 rounded-md border text-left transition-colors cursor-pointer">⑥ 红块·无线索 (5★ 红空)</button>
+            <button data-preset="low_alert" class="preset-btn px-2.5 py-1.5 rounded-md border text-left transition-colors cursor-pointer">⑦ 低血/空体力/空专注</button>
+            <button data-preset="aod" class="preset-btn px-2.5 py-1.5 rounded-md border text-left transition-colors cursor-pointer">⑧ AOD 息屏 (1.86% OPR)</button>
           </div>
           <div class="text-[11px] text-[var(--muted-foreground)] pt-0.5">
-            表盘直触热区：点 <strong class="text-[var(--foreground)]">星标区</strong> 手动循环通缉态（15s 自动回归）· 点 <strong class="text-[var(--foreground)]">时钟区</strong> 播放 D-pad ↓ 唤出 · 点 <strong class="text-[var(--foreground)]">信息卡片</strong> 切换街区 · 点 <strong class="text-[var(--foreground)]">小地图</strong> 切换 GPS 路径高亮
+            表盘直触热区：点 <strong class="text-[var(--foreground)]">星标区</strong> 手动循环通缉态（15s 自动回归）· 点 <strong class="text-[var(--foreground)]">时钟区</strong> 播放 D-pad ↓ 唤出 · 点 <strong class="text-[var(--foreground)]">信息卡片</strong> 切换街区 · 点 <strong class="text-[var(--foreground)]">小地图</strong> 切换昼夜路线（白粉/夜青）
           </div>
         </div>
 
@@ -314,9 +313,9 @@
               </label>
             </div>
             <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
-              <span class="text-[11px] text-[var(--muted-foreground)]">滞回保护：退阶阈值低于升阶阈值，防止临界值抖动；峰值 (≥150) 骤降 (&lt;110) 经「红块出区 0★」冷却回归</span>
+              <span class="text-[11px] text-[var(--muted-foreground)]">滞回保护：退阶阈值低于升阶阈值，防止临界值抖动；峰值 (≥150) 降心率沿阶梯平滑退阶（红块 → 双红圆 → 双蓝圈 → 正常）</span>
               <button id="btnRapidCooldown" class="px-2.5 py-1 rounded border border-[var(--border)] hover:border-sky-400 text-[11px] transition-colors cursor-pointer shrink-0">
-                ❄ 演示峰值骤降 (165→88)
+                ❄ 演示峰值退阶 (165→88)
               </button>
             </div>
           </div>
@@ -339,13 +338,6 @@
               <div class="flex items-center gap-1.5">
                 <button data-insight="true" class="insight-btn px-2.5 py-1 rounded border transition-colors cursor-pointer">警察目视内（红蓝双闪）</button>
                 <button data-insight="false" class="insight-btn px-2.5 py-1 rounded border transition-colors cursor-pointer">脱离目视（纯红双圆）</button>
-              </div>
-            </div>
-            <div id="inZoneWrap" class="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs">
-              <span class="text-[var(--muted-foreground)]">红色巡逻地图块位置：</span>
-              <div class="flex items-center gap-1.5">
-                <button data-inzone="true" class="inzone-btn px-2.5 py-1 rounded border transition-colors cursor-pointer">主角在区内（红星随线索实/空）</button>
-                <button data-inzone="false" class="inzone-btn px-2.5 py-1 rounded border transition-colors cursor-pointer">主角已出区（0★ 无星 · 62 BPM）</button>
               </div>
             </div>
           </div>
@@ -402,7 +394,7 @@
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2 text-xs leading-relaxed">
           <div class="font-semibold text-[var(--foreground)]">GTA 6 原版实机 4 态通缉与 Route 2 状态机规范</div>
           <ul class="list-disc pl-4 space-y-1 text-[var(--muted-foreground)]">
-            <li><strong class="text-[var(--foreground)]">严格星色规则（红星几乎仅在红块区内出现）：</strong><code>idle</code> (0★) → <code>blue_circles</code> (无描边双蓝圈 · <strong>仅白星</strong>) → <code>red_circles</code> (目视内无描边红蓝双闪 / 脱离目视纯红双圆 · <strong>始终白星</strong>，随线索实/空) → <code>red_zone</code> (带 <code>#881318</code> 描边街区红块 · 区内红星随线索实/空；出区未再犯 → 0★ 无星 + 62 BPM 静息，NW 巡逻块仍在)。</li>
+            <li><strong class="text-[var(--foreground)]">严格星色规则（红星仅在红块 1–5★ 出现，6★ 固定实心白星）：</strong><code>idle</code> (0★) → <code>blue_circles</code> (无描边双蓝圈 · <strong>仅白星</strong>) → <code>red_circles</code> (目视内无描边红蓝双闪 / 脱离目视纯红双圆 · <strong>始终白星</strong>，随线索实/空) → <code>red_zone</code> (带 <code>#881318</code> 描边街区红块 · 1–5★ 红星随线索实/空；<strong>6★ 固定实心白星</strong>)。</li>
             <li><strong class="text-[var(--foreground)]">仅生命条保留 50% 白色刻痕：</strong>仅粉色生命条在 50% 处保留白色垂直分隔线（低血 <code>≤20%</code> 连同边框脉冲变红 <code>#EF4444</code>）；薄荷绿体力条与紫色专注条在正常与耗尽状态下均<strong>零中线分隔符</strong>。</li>
             <li><strong class="text-[var(--foreground)]">Route 2 自动联动 + 手动点击覆盖：</strong><code>auto</code> 模式由实时心率 (<code>55–185 BPM</code>) + 压力 (<code>0–100</code>) 滞回驱动，钱包数值平滑跟随实时心率；点击表盘右上角星标区进入 <code>manual</code> 模式按序循环，右侧调试台显示 15s 自动回归倒计时（表盘保持 100% 纯净无调试字样）。</li>
           </ul>
@@ -419,28 +411,24 @@
       activePreset: 'blue_circles',
       mode: 'auto',         // 'auto' | 'manual'
       hr: 108,              // 55-185 BPM
-      displayHr: 108,       // smoothly tracks target HR (or 62 resting when out-of-zone)
+      displayHr: 108,       // smoothly tracks target HR
       stress: 45,           // 0-100
       inSight: false,       // red_circles: true = red-blue flash, false = solid red dual circles
       sightPhaseOverride: null, // null | 'red' | 'blue'
       sightFlashPhase: 0,
       hrHistory: [],
       hrRisingFastUntil: 0,
-      peakZoneReached: false,
-      peakReachedAt: 0,
-      cooldownOutZoneUntil: 0,
-      cooldownTimerId: null,
+      cooldownDemoTimers: [],
       manualRemainingSec: 15,
       manualTimerPaused: false,
       manualStepIdx: -1,
       districtIdx: 0,
-      gpsHighlight: true,
+      routeMode: (new Date().getHours() >= 6 && new Date().getHours() < 19) ? 'pink' : 'cyan', // 'pink' (day BD) | 'cyan' (night Gun Shop)
       aod: false,
       hudVisible: true,
       wanted: 2,
       justAddedStar: -1,
       wantedZone: 'blue_circles', // 'idle' | 'blue_circles' | 'red_circles' | 'red_zone'
-      playerInZone: true,
       battery: 84,
       trailBattery: 84,
       stepsPct: 92,
@@ -461,16 +449,14 @@
     ];
 
     const MANUAL_CYCLE = [
-      { key: 'blue_circles', label: '双蓝圈 (白星)', zone: 'blue_circles', inSight: false, inZone: true, wanted: 2, heat: { hanger: true, witness: true, car: false } },
-      { key: 'red_circles_sight', label: '红蓝双闪 (目视·白星)', zone: 'red_circles', inSight: true, inZone: true, wanted: 4, heat: { hanger: true, witness: true, car: false } },
-      { key: 'red_circles_lost', label: '纯红双圆 (脱离·白星)', zone: 'red_circles', inSight: false, inZone: true, wanted: 4, heat: { hanger: true, witness: true, car: false } },
-      { key: 'red_zone_in', label: '红块·区内 (红星)', zone: 'red_zone', inSight: false, inZone: true, wanted: 5, heat: { hanger: true, witness: true, car: true } },
-      { key: 'red_zone_out', label: '红块·出区 (无星)', zone: 'red_zone', inSight: false, inZone: false, wanted: 5, heat: { hanger: true, witness: true, car: false } },
-      { key: 'idle', label: '无星 (正常)', zone: 'idle', inSight: false, inZone: true, wanted: 0, heat: { hanger: false, witness: false, car: false } }
+      { key: 'blue_circles', label: '双蓝圈 (白星)', zone: 'blue_circles', inSight: false, wanted: 2, heat: { hanger: true, witness: true, car: false } },
+      { key: 'red_circles_sight', label: '红蓝双闪 (目视·白星)', zone: 'red_circles', inSight: true, wanted: 4, heat: { hanger: true, witness: true, car: false } },
+      { key: 'red_circles_lost', label: '纯红双圆 (脱离·白星)', zone: 'red_circles', inSight: false, wanted: 4, heat: { hanger: true, witness: true, car: false } },
+      { key: 'red_zone_in', label: '红块 (红星)', zone: 'red_zone', inSight: false, wanted: 5, heat: { hanger: true, witness: true, car: true } },
+      { key: 'idle', label: '无星 (正常)', zone: 'idle', inSight: false, wanted: 0, heat: { hanger: false, witness: false, car: false } }
     ];
 
     function getTargetDisplayHr() {
-      if (state.wantedZone === 'red_zone' && !state.playerInZone) return 62;
       return state.hr;
     }
 
@@ -505,9 +491,11 @@
       [[0, 32], [96, 32], [176, 32], [228, 46], [296, 56]]
     ];
 
-    const GPS_ROUTE = [
-      [139, 116], [139, 86], [139, 62], [116, 62],
-      [110, 52], [102, 46], [96, 32], [176, 32], [218, 44]
+    const GPS_ROUTE_PINK = [
+      [139, 116], [139, 62], [114, 62], [104, 46], [97, 32], [47, 32], [46, 62], [20, 62]
+    ];
+    const GPS_ROUTE_CYAN = [
+      [139, 116], [139, 62], [97, 62], [96, 116], [20, 116]
     ];
 
     const SVG = {
@@ -640,58 +628,71 @@
         `;
       },
 
-      // Exact Fig 5 ($15,150 / $700) Clockwise Arc-Progress Badges starting at 12 o'clock (~20.5px matched to 20px digit cap-height)
+      // Exact Fig 5 ($15,150 / $700) Sleek Rim Arc-Progress Badges (24px dark disc, crisp ~1.55px rim arc, centered glyph)
       statBadge: (type, pct) => {
-        const r = 9.2;
+        const r = 10.4;
         const c = 2 * Math.PI * r;
         const norm = Math.max(0, Math.min(1, pct / 100));
         const dash = norm <= 0 ? 0 : Math.max(0.04, norm) * c;
         if (type === 'buckme') {
           return `
-            <svg class="w-[21px] h-[21px] shrink-0 gta-shadow" viewBox="0 0 24 24">
-              <circle cx="12" cy="12" r="10.4" fill="rgba(16, 18, 26, 0.88)" stroke="rgba(255,255,255,0.08)" stroke-width="0.8"/>
-              <circle cx="12" cy="12" r="${r}" fill="none" stroke="rgba(192, 132, 252, 0.14)" stroke-width="2.2"/>
-              <circle cx="12" cy="12" r="${r}" fill="none" stroke="#C084FC" stroke-width="2.2"
-                stroke-dasharray="${dash.toFixed(2)} ${c.toFixed(2)}" stroke-linecap="butt"
+            <svg class="w-[24px] h-[24px] shrink-0 gta-shadow" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="11.3" fill="#101219" stroke="rgba(255,255,255,0.07)" stroke-width="0.6"/>
+              <circle cx="12" cy="12" r="${r}" fill="none" stroke="rgba(192, 132, 252, 0.10)" stroke-width="1.55"/>
+              <circle cx="12" cy="12" r="${r}" fill="none" stroke="#C084FC" stroke-width="1.55"
+                stroke-dasharray="${dash.toFixed(2)} ${c.toFixed(2)}" stroke-linecap="round"
                 transform="rotate(-90 12 12)"/>
-              <!-- Stylized BuckMe lowercase 'b' emblem -->
-              <path d="M8.6 6.2h2.2v4.6c.8-.8 1.9-1.1 3-.8 1.9.4 3.2 2 3.2 4s-1.3 3.7-3.3 4c-1.1.2-2.2-.2-3-1v.8H8.6V6.2z" fill="#C084FC"/>
-              <path d="M7.6 6.2c.5 0 .9.3 1.1.7v1.1H7.6c-.4 0-.7-.4-.7-.9s.3-.9.7-.9z" fill="#C084FC"/>
-              <circle cx="12.9" cy="14" r="1.75" fill="rgba(16, 18, 26, 0.94)"/>
+              <!-- Crisp centered BuckMe lowercase 'b' with top-left wing serif -->
+              <path d="M9.4 7.4h1.9v3.6c.7-.6 1.5-.8 2.4-.6 1.5.3 2.5 1.6 2.5 3.2s-1 2.9-2.6 3.2c-.9.2-1.7-.1-2.3-.7v.6H9.4V7.4z" fill="#C084FC"/>
+              <path d="M7.9 7.6c.5-.2 1.2-.1 1.6.4v1.1H8.2c-.4 0-.7-.3-.7-.7 0-.4.2-.7.4-.8z" fill="#C084FC"/>
+              <circle cx="12.7" cy="13.6" r="1.45" fill="#101219"/>
             </svg>
           `;
         }
         return `
-          <svg class="w-[21px] h-[21px] shrink-0 gta-shadow" viewBox="0 0 24 24">
-            <circle cx="12" cy="12" r="10.4" fill="rgba(16, 18, 26, 0.88)" stroke="rgba(255,255,255,0.08)" stroke-width="0.8"/>
-            <circle cx="12" cy="12" r="${r}" fill="none" stroke="rgba(74, 222, 128, 0.14)" stroke-width="2.2"/>
-            <circle cx="12" cy="12" r="${r}" fill="none" stroke="#4ADE80" stroke-width="2.2"
-              stroke-dasharray="${dash.toFixed(2)} ${c.toFixed(2)}" stroke-linecap="butt"
+          <svg class="w-[24px] h-[24px] shrink-0 gta-shadow" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="11.3" fill="#101219" stroke="rgba(255,255,255,0.07)" stroke-width="0.6"/>
+            <circle cx="12" cy="12" r="${r}" fill="none" stroke="rgba(74, 222, 128, 0.10)" stroke-width="1.55"/>
+            <circle cx="12" cy="12" r="${r}" fill="none" stroke="#4ADE80" stroke-width="1.55"
+              stroke-dasharray="${dash.toFixed(2)} ${c.toFixed(2)}" stroke-linecap="round"
               transform="rotate(-90 12 12)"/>
-            <!-- Solid mint-green wallet with top flap & crisp right clasp cutout -->
-            <path d="M7.4 8.2h8.4c.5 0 .9.4.9.9v.7H7.4v-.7c0-.5.4-.9.9-.9z" fill="#6EE7B7" opacity="0.85"/>
-            <path d="M7 10.2h9.5c.4 0 .8.3.8.8v5.2c0 .5-.4.8-.8.8H7c-.5 0-.8-.3-.8-.8V11c0-.5.3-.8.8-.8z" fill="#6EE7B7"/>
-            <path d="M13.8 12.4h3.5v2.4h-3.5a1.2 1.2 0 010-2.4z" fill="rgba(16, 18, 26, 0.94)"/>
-            <circle cx="14.5" cy="13.6" r="0.65" fill="#6EE7B7"/>
+            <!-- Crisp centered mint-green wallet with top flap & dark right clasp -->
+            <path d="M8.3 8.4h6.8c.4 0 .7.3.7.7v.6H8.3v-.6c0-.4.3-.7.7-.7z" fill="#6EE7B7" opacity="0.86"/>
+            <path d="M7.8 10.1h7.9c.4 0 .7.3.7.7v4.3c0 .4-.3.7-.7.7H7.8c-.4 0-.7-.3-.7-.7v-4.3c0-.4.3-.7.7-.7z" fill="#6EE7B7"/>
+            <path d="M13.5 12h3.0v1.9h-3.0a.95.95 0 010-1.9z" fill="#101219"/>
+            <circle cx="14.1" cy="12.95" r="0.55" fill="#6EE7B7"/>
           </svg>
         `;
       },
 
-      // Exact Fig 4 & Fig 5 Circular SVG Arc-Progress Gauge Rings (21px, double-chevron boost icon)
+      // Exact Fig 4 & Fig 5 Circular SVG Arc-Progress Gauge Rings (21px, crisp solid silhouettes + unified 1.55px rim arc)
       gaugeRing: (pct, color, iconType) => {
-        const r = 8.4;
+        const r = 10.2;
         const c = 2 * Math.PI * r;
         const norm = Math.max(0, Math.min(1, pct / 100));
         const dash = norm <= 0 ? 0 : Math.max(0.04, norm) * c;
         const innerIcon = iconType === 'engine'
-          ? `<path d="M9.5 7.2h5v1.5h1.5l1.1 1.3v3.7l-1.1 1.1H14l-1 1.1H9.3l-1-1.1H6.6V9.6h1.4V8.7h1.5V7.2z" fill="none" stroke="${color}" stroke-width="1.45" stroke-linejoin="round"/><line x1="10" y1="5.8" x2="14" y2="5.8" stroke="${color}" stroke-width="1.4" stroke-linecap="round"/>`
+          ? `
+            <rect x="9.5" y="7" width="5" height="1.5" rx="0.4" fill="${color}"/>
+            <rect x="11.2" y="8.4" width="1.6" height="1.4" fill="${color}"/>
+            <path d="M8 9.8h7l1.1 1.3v3.5L14.7 16h-4.7l-1.3-1.2H7.7v-3.7L8 9.8z" fill="${color}"/>
+            <rect x="5.9" y="10.8" width="1.3" height="3.6" rx="0.4" fill="${color}"/>
+            <rect x="16.6" y="11.2" width="1.4" height="3" rx="0.4" fill="${color}"/>
+            <rect x="10.2" y="11.8" width="3.6" height="1.8" rx="0.3" fill="#101219"/>
+          `
           : iconType === 'fuel'
-          ? `<rect x="7" y="6.8" width="6.8" height="10.2" rx="1" fill="none" stroke="${color}" stroke-width="1.4"/><rect x="8.5" y="8.2" width="3.8" height="2.8" fill="${color}"/><path d="M13.8 9.2l2.1 1.3v5a0.9 0.9 0 01-1.8 0v-2.4" fill="none" stroke="${color}" stroke-width="1.3" stroke-linecap="round"/>`
-          : `<path d="M8 11.4L12 7.6l4 3.8M8 15.6L12 11.8l4 3.8" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;
+          ? `
+            <rect x="7.4" y="7" width="6.4" height="9.8" rx="0.9" fill="${color}"/>
+            <rect x="8.7" y="8.4" width="3.8" height="2.8" rx="0.4" fill="#101219"/>
+            <rect x="6.7" y="16" width="7.8" height="1.3" rx="0.4" fill="${color}"/>
+            <path d="M13.8 9.6h1.4c.6 0 1 .4 1 1v4.1c0 .5-.4.9-.9.9s-.9-.4-.9-.9v-2.6h-.6" fill="none" stroke="${color}" stroke-width="1.35" stroke-linecap="round"/>
+          `
+          : `<path d="M8.5 11.4L12 8.0l3.5 3.4M8.5 15.2L12 11.8l3.5 3.4" fill="none" stroke="#FFFFFF" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/>`;
         return `
-          <svg class="w-[21px] h-[21px]" viewBox="0 0 24 24">
-            <circle cx="12" cy="12" r="${r}" fill="rgba(14, 17, 23, 0.78)" stroke="rgba(255,255,255,0.12)" stroke-width="2.0"/>
-            <circle cx="12" cy="12" r="${r}" fill="none" stroke="${color}" stroke-width="2.0"
+          <svg class="w-[21px] h-[21px]" viewBox="0 0 24 24" shape-rendering="geometricPrecision">
+            <circle cx="12" cy="12" r="11.3" fill="#101219" stroke="rgba(255,255,255,0.07)" stroke-width="0.6"/>
+            <circle cx="12" cy="12" r="${r}" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1.55"/>
+            <circle cx="12" cy="12" r="${r}" fill="none" stroke="${color}" stroke-width="1.55"
               stroke-dasharray="${dash.toFixed(2)} ${c.toFixed(2)}" stroke-linecap="round"
               transform="rotate(-90 12 12)"/>
             ${innerIcon}
@@ -699,6 +700,10 @@
         `;
       }
     };
+
+    function resolveEffectiveRouteMode() {
+      return state.routeMode === 'pink' ? 'pink' : 'cyan';
+    }
 
     function drawViceCityMap() {
       const canvas = document.getElementById('viceMapCanvas');
@@ -727,7 +732,9 @@
         casing: '#191C22',
         sideRoad: '#434854',
         arterial: '#5A606E',
-        highway: '#707787'
+        highwayCurb: '#48505F',
+        highway: '#707787',
+        highwayDivider: '#1D222C'
       };
 
       // 1. Bay & Atlantic Ocean Base
@@ -803,17 +810,18 @@
       // 5. Road Network Pass 1: Dark Casing
       strokePaths(SIDE_STREETS, 4.2, pal.casing);
       strokePaths(ARTERIAL_ROADS, 6.4, pal.casing);
-      strokePaths(HIGHWAY_CAUSEWAY, 8.2, pal.casing);
+      strokePaths(HIGHWAY_CAUSEWAY, 8.6, pal.casing);
       ctx.strokeStyle = pal.casing;
       ctx.lineWidth = 6.4;
       ctx.beginPath();
       ctx.arc(104, 56 * sy, 10, 0, Math.PI * 2);
       ctx.stroke();
 
-      // 6. Road Network Pass 2: Clean Road Fills
+      // 6. Road Network Pass 2: Clean Road Fills + Sleek Dual-Lane Causeway (ZERO railroad-tie crossbars)
       strokePaths(SIDE_STREETS, 2.3, pal.sideRoad);
       strokePaths(ARTERIAL_ROADS, 4.3, pal.arterial);
-      strokePaths(HIGHWAY_CAUSEWAY, 5.8, pal.highway);
+      strokePaths(HIGHWAY_CAUSEWAY, 6.6, pal.highwayCurb);
+      strokePaths(HIGHWAY_CAUSEWAY, 5.0, pal.highway);
       ctx.strokeStyle = pal.arterial;
       ctx.lineWidth = 4.3;
       ctx.beginPath();
@@ -824,12 +832,7 @@
       ctx.arc(104, 56 * sy, 6.8, 0, Math.PI * 2);
       ctx.fill();
 
-      strokePaths(HIGHWAY_CAUSEWAY, 0.9, pal.casing);
-
-      ctx.fillStyle = pal.casing;
-      for (const px of [198, 224, 250, 276]) {
-        ctx.fillRect(px, 38 * sy, 2.5, 15);
-      }
+      strokePaths(HIGHWAY_CAUSEWAY, 0.95, pal.highwayDivider);
 
       // 7. Exact 4-State GTA 6 Wanted Map Overlay:
       //    - idle / wanted === 0: NO overlay (clean street map only)
@@ -841,9 +844,7 @@
       const px = 139, py = 116 * sy;
       if (state.wanted >= 1 && state.wantedZone !== 'idle') {
         if (state.wantedZone === 'red_zone') {
-          const polyPts = state.playerInZone
-            ? [[47, 32], [176, 32], [194, 39], [189, 86], [187, 134], [96, 134], [97, 116], [45, 114]]
-            : [[14, 14], [141, 14], [139, 86], [14, 86]];
+          const polyPts = [[47, 32], [176, 32], [194, 39], [189, 86], [187, 134], [96, 134], [97, 116], [45, 114]];
           ctx.save();
           ctx.beginPath();
           ctx.moveTo(polyPts[0][0], polyPts[0][1] * sy);
@@ -905,61 +906,134 @@
         }
       }
 
-      // 8. Authentic GTA 6 Pink GPS Route (tappable highlight state)
+      // 8. Authentic GTA 6 Static Solid GPS Route (Day 06:00-18:59 Pink+BD; Night 19:00-05:59 Cyan+GunShop; BOTH on solid city blocks OUTSIDE wanted circles & red_zone)
+      const effectiveRoute = resolveEffectiveRouteMode();
+      const routePts = effectiveRoute === 'cyan' ? GPS_ROUTE_CYAN : GPS_ROUTE_PINK;
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
-      if (state.gpsHighlight) {
-        ctx.save();
-        ctx.strokeStyle = 'rgba(255, 45, 149, 0.34)';
-        ctx.lineWidth = 7.4;
+      ctx.setLineDash([]);
+      {
+        const isCyan = effectiveRoute === 'cyan';
+        const fadeStartY = py - 2;
+        const fadeEndY = py - 20;
+
+        // 1) Fade-in stem ONLY on the first segment leaving the player chevron
+        const casingGrad = ctx.createLinearGradient(0, fadeStartY, 0, fadeEndY);
+        casingGrad.addColorStop(0, 'rgba(0, 0, 0, 0)');
+        casingGrad.addColorStop(1, 'rgba(0, 0, 0, 0.74)');
+        ctx.strokeStyle = casingGrad;
+        ctx.lineWidth = 4.6;
         ctx.beginPath();
-        ctx.moveTo(GPS_ROUTE[0][0], GPS_ROUTE[0][1] * sy);
-        for (let i = 1; i < GPS_ROUTE.length; i++) ctx.lineTo(GPS_ROUTE[i][0], GPS_ROUTE[i][1] * sy);
+        ctx.moveTo(routePts[0][0], routePts[0][1] * sy);
+        ctx.lineTo(routePts[1][0], routePts[1][1] * sy);
+        ctx.stroke();
+
+        // 2) Remaining path casing 100% solid
+        ctx.strokeStyle = 'rgba(0, 0, 0, 0.74)';
+        ctx.lineWidth = 4.6;
+        ctx.beginPath();
+        ctx.moveTo(routePts[1][0], routePts[1][1] * sy);
+        for (let i = 2; i < routePts.length; i++) ctx.lineTo(routePts[i][0], routePts[i][1] * sy);
+        ctx.stroke();
+
+        // 3) Fade-in stem route color ONLY on first segment
+        const routeGrad = ctx.createLinearGradient(0, fadeStartY, 0, fadeEndY);
+        routeGrad.addColorStop(0, isCyan ? 'rgba(54, 242, 217, 0)' : 'rgba(255, 45, 149, 0)');
+        routeGrad.addColorStop(1, isCyan ? 'rgba(54, 242, 217, 1)' : 'rgba(255, 45, 149, 1)');
+        ctx.strokeStyle = routeGrad;
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        ctx.moveTo(routePts[0][0], routePts[0][1] * sy);
+        ctx.lineTo(routePts[1][0], routePts[1][1] * sy);
+        ctx.stroke();
+
+        // 4) Remaining path 100% solid opaque color right into the destination marker
+        ctx.strokeStyle = isCyan ? '#36F2D9' : '#FF2D95';
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        ctx.moveTo(routePts[1][0], routePts[1][1] * sy);
+        for (let i = 2; i < routePts.length; i++) ctx.lineTo(routePts[i][0], routePts[i][1] * sy);
+        ctx.stroke();
+      }
+
+      // 9. Destination Marker on Land Outside Wanted Zones (Day Pink -> "BD" badge; Night Cyan -> GTA 6 Gun Shop pin + 4-arc #36F2D9 reticle) + Orange Diamond
+      const dest = routePts[routePts.length - 1];
+      const dx = dest[0], dy = dest[1] * sy;
+      if (effectiveRoute === 'cyan') {
+        // 4-arc cyan target reticle (cardinal gaps) framing Gun Shop pin
+        ctx.save();
+        ctx.strokeStyle = '#36F2D9';
+        ctx.lineWidth = 1.5;
+        ctx.lineCap = 'round';
+        const rr = 11.4;
+        const rcy = dy - 0.5;
+        for (const [a0, a1] of [[0.32, 1.25], [1.89, 2.82], [3.46, 4.39], [5.03, 5.96]]) {
+          ctx.beginPath();
+          ctx.arc(dx, rcy, rr, a0, a1);
+          ctx.stroke();
+        }
+        // GTA 6 Gun Shop ("威望军火") rounded-square pin w/ bottom pointer (#F3E1DC fill, #141820 border)
+        const px0 = dx - 6.0, px1 = dx + 6.0;
+        const py0 = dy - 6.4, py1 = dy + 3.6;
+        const pr = 2.2;
+        ctx.fillStyle = '#F3E1DC';
+        ctx.strokeStyle = '#141820';
+        ctx.lineWidth = 1.2;
+        ctx.lineJoin = 'round';
+        ctx.beginPath();
+        ctx.moveTo(px0 + pr, py0);
+        ctx.lineTo(px1 - pr, py0);
+        ctx.arcTo(px1, py0, px1, py0 + pr, pr);
+        ctx.lineTo(px1, py1 - pr);
+        ctx.arcTo(px1, py1, px1 - pr, py1, pr);
+        ctx.lineTo(dx + 2.4, py1);
+        ctx.lineTo(dx, dy + 7.0);
+        ctx.lineTo(dx - 2.4, py1);
+        ctx.lineTo(px0 + pr, py1);
+        ctx.arcTo(px0, py1, px0, py1 - pr, pr);
+        ctx.lineTo(px0, py0 + pr);
+        ctx.arcTo(px0, py0, px0 + pr, py0, pr);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Crisp black pistol silhouette pointing right
+        ctx.fillStyle = '#141820';
+        ctx.beginPath();
+        ctx.moveTo(dx - 3.5, dy - 3.3);
+        ctx.lineTo(dx + 3.8, dy - 3.3);
+        ctx.lineTo(dx + 3.8, dy - 1.3);
+        ctx.lineTo(dx - 0.1, dy - 1.3);
+        ctx.lineTo(dx - 0.9, dy + 1.9);
+        ctx.lineTo(dx - 3.2, dy + 1.9);
+        ctx.lineTo(dx - 2.0, dy - 1.3);
+        ctx.lineTo(dx - 3.5, dy - 1.3);
+        ctx.closePath();
+        ctx.fill();
+        // Trigger guard detail
+        ctx.strokeStyle = '#141820';
+        ctx.lineWidth = 0.85;
+        ctx.beginPath();
+        ctx.moveTo(dx - 1.0, dy - 1.3);
+        ctx.lineTo(dx - 0.4, dy);
+        ctx.lineTo(dx + 0.8, dy);
+        ctx.lineTo(dx + 1.1, dy - 1.3);
         ctx.stroke();
         ctx.restore();
-      }
-      ctx.strokeStyle = state.gpsHighlight ? 'rgba(0, 0, 0, 0.72)' : 'rgba(0, 0, 0, 0.38)';
-      ctx.lineWidth = state.gpsHighlight ? 4.6 : 3.2;
-      ctx.setLineDash([]);
-      ctx.beginPath();
-      ctx.moveTo(GPS_ROUTE[0][0], GPS_ROUTE[0][1] * sy);
-      for (let i = 1; i < GPS_ROUTE.length; i++) ctx.lineTo(GPS_ROUTE[i][0], GPS_ROUTE[i][1] * sy);
-      ctx.stroke();
-
-      ctx.strokeStyle = state.gpsHighlight ? '#FF2D95' : 'rgba(255, 45, 149, 0.32)';
-      ctx.lineWidth = state.gpsHighlight ? 2.6 : 1.7;
-      ctx.beginPath();
-      ctx.moveTo(GPS_ROUTE[0][0], GPS_ROUTE[0][1] * sy);
-      for (let i = 1; i < GPS_ROUTE.length; i++) ctx.lineTo(GPS_ROUTE[i][0], GPS_ROUTE[i][1] * sy);
-      ctx.stroke();
-
-      if (state.gpsHighlight) {
-        ctx.strokeStyle = '#FFB3DA';
-        ctx.lineWidth = 1.5;
-        ctx.setLineDash([5, 11]);
-        ctx.lineDashOffset = -(state.gpsPhase * 0.8);
+      } else {
+        ctx.fillStyle = '#E85A9C';
+        ctx.strokeStyle = '#0D0F14';
+        ctx.lineWidth = 1.6;
         ctx.beginPath();
-        ctx.moveTo(GPS_ROUTE[0][0], GPS_ROUTE[0][1] * sy);
-        for (let i = 1; i < GPS_ROUTE.length; i++) ctx.lineTo(GPS_ROUTE[i][0], GPS_ROUTE[i][1] * sy);
+        ctx.arc(dx, dy, 7.2, 0, Math.PI * 2);
+        ctx.fill();
         ctx.stroke();
-        ctx.setLineDash([]);
+        ctx.fillStyle = '#0B0D12';
+        ctx.font = 'bold 6.8px Segoe UI, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('BD', dx, dy + 0.4);
       }
-
-      // 9. Exact Fig 4 Pink-Black "BD" Circular Mission Blip + Orange Diamond Blip
-      const dest = GPS_ROUTE[GPS_ROUTE.length - 1];
-      const dx = dest[0], dy = dest[1] * sy;
-      ctx.fillStyle = '#E85A9C';
-      ctx.strokeStyle = '#0D0F14';
-      ctx.lineWidth = 1.6;
-      ctx.beginPath();
-      ctx.arc(dx, dy, 7.2, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.stroke();
-      ctx.fillStyle = '#0B0D12';
-      ctx.font = 'bold 6.8px Segoe UI, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText('BD', dx, dy + 0.4);
 
       const ox = 66, oy = 86 * sy;
       ctx.fillStyle = '#FF8A2B';
@@ -999,7 +1073,6 @@
       if (state.rafId) cancelAnimationFrame(state.rafId);
       const tick = () => {
         if (!state.aod && state.hudVisible) {
-          state.gpsPhase = (state.gpsPhase + 0.5) % 10000;
           state.sightFlashPhase = (state.sightFlashPhase + 0.085) % (Math.PI * 200);
           const targetHr = getTargetDisplayHr();
           const diff = targetHr - state.displayHr;
@@ -1073,21 +1146,21 @@
       const heatCount = ['hanger', 'witness', 'car'].filter(k => state.heat[k]).length;
       const hasPoliceInfo = heatCount > 0;
       if (state.wanted <= 0 || state.wantedZone === 'idle') {
-        return { active: false, litStars: 0, isRedStars: false, isSolidStars: false, heatActive: false, heatCount, hasPoliceInfo };
+        return { active: false, litStars: 0, isRedStars: false, isSolidStars: false, isHollow: false, heatActive: false, heatCount, hasPoliceInfo };
+      }
+      // STRICT 6-STAR RULE: 6 stars ONLY appears as SOLID WHITE (never red, never hollow), even in red_zone or 0 clues!
+      if (state.wanted === 6) {
+        return { active: true, litStars: 6, isRedStars: false, isSolidStars: true, isHollow: false, heatActive: hasPoliceInfo, heatCount, hasPoliceInfo };
       }
       if (state.wantedZone === 'blue_circles') {
-        return { active: true, litStars: state.wanted, isRedStars: false, isSolidStars: hasPoliceInfo, heatActive: hasPoliceInfo, heatCount, hasPoliceInfo };
+        return { active: true, litStars: state.wanted, isRedStars: false, isSolidStars: hasPoliceInfo, isHollow: !hasPoliceInfo, heatActive: hasPoliceInfo, heatCount, hasPoliceInfo };
       }
       if (state.wantedZone === 'red_circles') {
         // STRICT STAR COLOR RULE: red_circles STARS ARE ALWAYS WHITE, NEVER RED!
-        return { active: true, litStars: state.wanted, isRedStars: false, isSolidStars: hasPoliceInfo, heatActive: hasPoliceInfo, heatCount, hasPoliceInfo };
+        return { active: true, litStars: state.wanted, isRedStars: false, isSolidStars: hasPoliceInfo, isHollow: !hasPoliceInfo, heatActive: hasPoliceInfo, heatCount, hasPoliceInfo };
       }
-      // red_zone
-      if (state.playerInZone) {
-        return { active: true, litStars: state.wanted, isRedStars: true, isSolidStars: hasPoliceInfo, heatActive: hasPoliceInfo, heatCount, hasPoliceInfo };
-      }
-      // Leaving red_zone without a new crime -> 0 lit stars, dimmed heat, resting 62 BPM, patrol block remains on map
-      return { active: true, litStars: 0, isRedStars: false, isSolidStars: false, heatActive: false, heatCount, hasPoliceInfo };
+      // red_zone (1-5★)
+      return { active: true, litStars: state.wanted, isRedStars: true, isSolidStars: hasPoliceInfo, isHollow: !hasPoliceInfo, heatActive: hasPoliceInfo, heatCount, hasPoliceInfo };
     }
 
     function renderScreen() {
@@ -1161,7 +1234,7 @@
             <div class="${eLeft}">
               ${renderVitalsExact()}
             </div>
-            <div id="tapWantedArea" class="${eDown} tap-zone flex flex-col items-end pt-0.5" title="点击进入手动模式并按序循环：双蓝圈 → 红蓝双闪 → 纯红双圆 → 红块区内 → 红块出区 → 无星 → 回归自动">
+            <div id="tapWantedArea" class="${eDown} tap-zone flex flex-col items-end pt-0.5" title="点击进入手动模式并按序循环：双蓝圈 → 红蓝双闪 → 纯红双圆 → 红块 → 无星 → 回归自动">
               <div class="flex items-center gap-[2px]">${stars}</div>
               <div class="flex items-center gap-[3px] mt-1.5 pr-[1px]">
                 ${SVG.heatBadge('hanger', heatActive && state.heat.hanger)}
@@ -1171,23 +1244,23 @@
             </div>
           </div>
 
-          <!-- MIDDLE: 52px Heavy Geometric Condensed Clock + Flush-Right Telemetry (aligned to exact 296px right edge) -->
-          <div class="${eDown} relative z-10 flex items-center justify-between">
+          <!-- MIDDLE: 60px Heavy Geometric Condensed Clock + Flush-Right Telemetry (optically centered between Top HUD & Bottom Module) -->
+          <div id="middleHeroBand" class="${eDown} relative z-10 flex items-center justify-between pt-[6px]">
             <div id="tapClock" class="tap-zone" title="点击播放 D-pad ↓ 上下收放入场动画">
               <div class="flex items-baseline gap-1.5">
-                <span id="clockHHMM" class="gta-heavy text-[52px] leading-[0.88] text-white">${timeStr}</span>
-                <span id="clockSS" class="gta-heavy text-[14px] text-white/70">${ss}</span>
+                <span id="clockHHMM" class="gta-heavy text-[60px] leading-[0.88] text-white">${timeStr}</span>
+                <span id="clockSS" class="gta-heavy text-[16px] text-white/70">${ss}</span>
               </div>
-              <div class="text-[10px] tracking-[0.18em] text-white/65 font-semibold mt-1 gta-text-shadow">${dateStr}</div>
+              <div class="text-[10.5px] tracking-[0.18em] text-white/65 font-semibold mt-1.5 gta-text-shadow">${dateStr}</div>
             </div>
 
-            <div class="flex flex-col items-end gap-[5px]">
-              <div class="flex items-center justify-end gap-[6px]">
-                <span class="gta-cash text-[20px] leading-none text-white inline-flex items-center">${stepsNum.toLocaleString()}</span>
+            <div id="rightTelemetryBlock" class="flex flex-col items-end gap-[3px]">
+              <div class="h-[24px] flex items-center justify-end gap-[5px]">
+                <span class="gta-cash text-[23px] leading-[0.82] text-white inline-block">${stepsNum.toLocaleString()}</span>
                 ${SVG.statBadge('buckme', state.stepsPct)}
               </div>
-              <div class="flex items-center justify-end gap-[6px]">
-                <span id="walletHrVal" class="gta-cash text-[20px] leading-none text-white inline-flex items-center">${Math.round(state.displayHr)}</span>
+              <div class="h-[24px] flex items-center justify-end gap-[5px]">
+                <span id="walletHrVal" class="gta-cash text-[23px] leading-[0.82] text-white inline-block">${Math.round(state.displayHr)}</span>
                 ${SVG.statBadge('wallet', state.battery)}
               </div>
             </div>
@@ -1195,11 +1268,11 @@
 
           <!-- BOTTOM: Exact Fig 4 Full Info Header Card + 3px Gap + Matte Charcoal Vice City Minimap -->
           <div class="${eUp} relative z-10 space-y-[3px] transition-opacity duration-300 ${hudVis}">
-            <!-- Full Header Card (tappable to cycle district) -->
+            <!-- Full Header Card (tappable to cycle district) with GTA 6 "VI" gray-white silhouette watermark -->
             <div id="tapHeaderCard" class="gta-header-card tap-zone w-full" title="点击切换 Leonida 街区地标与气温">
-              <svg class="absolute left-1/2 top-[38%] -translate-x-1/2 -translate-y-1/2 w-[54px] h-[36px] pointer-events-none opacity-[0.09]" viewBox="0 0 60 40">
-                <path d="M8 6h44l-4 18c-3 7-11 11-18 13-7-2-15-6-18-13L8 6z" fill="#FFFFFF"/>
-                <path d="M22 10h16l-2 15-6 4-6-4-2-15z" fill="#000000"/>
+              <svg class="absolute left-1/2 top-[30%] -translate-x-1/2 -translate-y-1/2 w-[66px] h-[36px] pointer-events-none opacity-[0.13]" viewBox="0 0 80 44" shape-rendering="geometricPrecision">
+                <path d="M8 4h12l10 23L40 4h12L35 40H25L8 4z" fill="#E2E8F0"/>
+                <path d="M55 4h15v6h-3v24h3v6H55v-6h3V10h-3V4z" fill="#E2E8F0"/>
               </svg>
               <div class="relative z-10 py-1.5 px-3 text-center leading-tight">
                 <div class="text-[11px] font-medium text-white/75 tracking-wide">${dist.line1}</div>
@@ -1213,15 +1286,23 @@
             </div>
 
             <!-- Rounded-Rect Matte Charcoal Vice City Minimap (12px N straddles TOP border centered) -->
-            <div id="tapMinimap" class="gta-minimap-wrap tap-zone" title="点击切换 GPS 粉色路线高亮">
+            <div id="tapMinimap" class="gta-minimap-wrap tap-zone" title="点击切换昼夜导航路线：白天粉红 (BD) ↔ 夜晚青色 (枪店)">
               <div class="gta-minimap">
                 <canvas id="viceMapCanvas" class="w-full h-full block"></canvas>
 
-                <!-- Top-left circular weather/moon icon -->
-                <div class="absolute left-2 top-2 w-[17px] h-[17px] rounded-full bg-[#10141C]/75 border border-white/20 flex items-center justify-center">
-                  <svg class="w-[9.5px] h-[9.5px]" viewBox="0 0 24 24">
-                    <path d="M16.5 14.5a4.8 4.8 0 01-5.8-5.8 5 5 0 105.8 5.8z" fill="#CBD5E1"/>
-                  </svg>
+                <!-- Top-left crisp weather icon (~65% diameter inside 19px dark circle; sun by day, crescent moon by night) -->
+                <div id="minimapWeatherBadge" class="absolute left-2 top-2 w-[19px] h-[19px] rounded-full bg-[#10141C]/85 border border-white/25 flex items-center justify-center">
+                  ${(() => {
+                    const isDay = resolveEffectiveRouteMode() === 'pink';
+                    return isDay
+                      ? `<svg class="w-[12.5px] h-[12.5px]" viewBox="0 0 24 24" shape-rendering="geometricPrecision">
+                          <circle cx="12" cy="12" r="4.5" fill="#FDE047"/>
+                          <path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.9 1.9M16.8 16.8l1.9 1.9M18.7 5.3l-1.9 1.9M7.2 16.8l-1.9 1.9" stroke="#FDE047" stroke-width="2.1" stroke-linecap="round"/>
+                        </svg>`
+                      : `<svg class="w-[12.5px] h-[12.5px]" viewBox="0 0 24 24" shape-rendering="geometricPrecision">
+                          <path d="M19.5 14.8A7.5 7.5 0 019.2 4.5a7.8 7.8 0 1010.3 10.3z" fill="#E2E8F0"/>
+                        </svg>`;
+                  })()}
                 </div>
 
                 <!-- Top-right subtle 11px regular/medium clock inside map (exact Fig 4 "20:49") -->
@@ -1248,8 +1329,8 @@
       });
       document.getElementById('tapMinimap')?.addEventListener('click', e => {
         e.stopPropagation();
-        state.gpsHighlight = !state.gpsHighlight;
-        drawViceCityMap();
+        state.routeMode = resolveEffectiveRouteMode() === 'pink' ? 'cyan' : 'pink';
+        renderScreen();
       });
       document.getElementById('tapClock')?.addEventListener('click', e => {
         e.stopPropagation();
@@ -1275,19 +1356,23 @@
       document.getElementById('chkCar').checked = state.heat.car;
     }
 
+    function clearCooldownDemo() {
+      if (state.cooldownDemoTimers.length) {
+        state.cooldownDemoTimers.forEach(id => clearTimeout(id));
+        state.cooldownDemoTimers = [];
+      }
+    }
+
     function enterManualMode(stepIdx = -1) {
+      clearCooldownDemo();
       state.mode = 'manual';
       state.manualRemainingSec = 15;
       state.manualTimerPaused = false;
       state.manualStepIdx = stepIdx;
-      state.cooldownOutZoneUntil = 0;
-      if (state.cooldownTimerId) {
-        clearTimeout(state.cooldownTimerId);
-        state.cooldownTimerId = null;
-      }
     }
 
     function returnToAuto(snapHr = false) {
+      clearCooldownDemo();
       state.mode = 'auto';
       state.manualStepIdx = -1;
       state.manualRemainingSec = 15;
@@ -1313,8 +1398,7 @@
         else if (state.wantedZone === 'blue_circles') currIdx = 0;
         else if (state.wantedZone === 'red_circles' && state.inSight) currIdx = 1;
         else if (state.wantedZone === 'red_circles' && !state.inSight) currIdx = 2;
-        else if (state.wantedZone === 'red_zone' && state.playerInZone) currIdx = 3;
-        else if (state.wantedZone === 'red_zone' && !state.playerInZone) currIdx = 4;
+        else if (state.wantedZone === 'red_zone') currIdx = 3;
         nextIdx = currIdx + 1;
       } else {
         nextIdx = state.manualStepIdx + 1;
@@ -1329,12 +1413,8 @@
       enterManualMode(nextIdx);
       state.wantedZone = step.zone;
       state.inSight = step.inSight;
-      state.playerInZone = step.inZone;
       state.wanted = step.wanted;
       state.heat = { ...step.heat };
-      if (step.zone === 'red_zone' && !step.inZone) {
-        state.displayHr = 62;
-      }
       syncControlsFromState();
       updateChrome();
       renderScreen();
@@ -1345,7 +1425,7 @@
       const now = Date.now();
       const hr = state.hr;
 
-      // Track HR history for rapid-rise detection and peak cool-down detection
+      // Track HR history for rapid-rise detection
       state.hrHistory.push({ hr, ts: now });
       state.hrHistory = state.hrHistory.filter(item => now - item.ts <= 3800);
 
@@ -1356,45 +1436,7 @@
         state.hrRisingFastUntil = now + 4500;
       }
 
-      if (hr >= 150 || (state.wantedZone === 'red_zone' && state.playerInZone)) {
-        state.peakZoneReached = true;
-        state.peakReachedAt = now;
-      }
-
-      // Rapid cool-down from peak (>=150 -> <110) briefly visits red_zone out-of-zone (0★) before settling
-      if (state.peakZoneReached && (now - state.peakReachedAt <= 4500) && hr < 110) {
-        state.cooldownOutZoneUntil = now + 2600;
-        state.peakZoneReached = false;
-        if (state.cooldownTimerId) clearTimeout(state.cooldownTimerId);
-        state.cooldownTimerId = setTimeout(() => {
-          state.cooldownTimerId = null;
-          if (state.mode === 'auto') {
-            evaluateAutoWanted(false);
-            syncControlsFromState();
-            updateChrome();
-            renderScreen();
-          }
-        }, 2650);
-      }
-
-      if (now < state.cooldownOutZoneUntil) {
-        if (hr >= 120) {
-          state.cooldownOutZoneUntil = 0;
-          if (state.cooldownTimerId) {
-            clearTimeout(state.cooldownTimerId);
-            state.cooldownTimerId = null;
-          }
-        } else {
-          state.wantedZone = 'red_zone';
-          state.playerInZone = false;
-          state.inSight = false;
-          state.wanted = 5;
-          if (snapDisplayHr) state.displayHr = 62;
-          return;
-        }
-      }
-
-      // Hysteresis state transitions following exact order: idle -> blue_circles -> red_circles -> red_zone
+      // Hysteresis state transitions following exact order: idle -> blue_circles -> red_circles -> red_zone (and clean ladder down)
       let nextZone = state.wantedZone;
       if (state.wantedZone === 'idle') {
         if (hr >= 150) nextZone = 'red_zone';
@@ -1420,7 +1462,6 @@
       }
 
       state.wantedZone = nextZone;
-      state.playerInZone = true;
       if (nextZone === 'idle') {
         state.wanted = 0;
         state.inSight = false;
@@ -1449,20 +1490,13 @@
       if (zone === 'idle') {
         state.wanted = 0;
         state.inSight = false;
-        state.playerInZone = true;
         state.heat = { hanger: false, witness: false, car: false };
       } else {
         if (state.wanted === 0) {
           state.wanted = zone === 'blue_circles' ? 2 : zone === 'red_circles' ? 4 : 5;
         }
-        if (zone === 'red_zone') {
-          state.playerInZone = true;
+        if (zone === 'red_zone' || zone === 'blue_circles') {
           state.inSight = false;
-        } else if (zone === 'blue_circles') {
-          state.playerInZone = true;
-          state.inSight = false;
-        } else if (zone === 'red_circles') {
-          state.playerInZone = true;
         }
       }
       syncControlsFromState();
@@ -1471,6 +1505,7 @@
     }
 
     function applyPreset(preset) {
+      clearCooldownDemo();
       if (preset === 'search') preset = 'blue_circles';
       if (preset === 'zone_solid' || preset === 'red_zone_solid') preset = 'red_zone_in';
       if (preset === 'zone_hollow') preset = 'red_zone_hollow';
@@ -1486,51 +1521,41 @@
       if (preset === 'idle') {
         state.mode = 'auto';
         state.hr = 72; state.displayHr = 72; state.stress = 20;
-        state.cooldownOutZoneUntil = 0; state.peakZoneReached = false;
         state.wanted = 0;
         state.wantedZone = 'idle';
         state.inSight = false;
-        state.playerInZone = true;
         state.heat = { hanger: false, witness: false, car: false };
         state.battery = 84; state.trailBattery = 84; state.stepsPct = 92; state.focusPct = 76;
       } else if (preset === 'blue_circles') {
         state.mode = 'auto';
         state.hr = 108; state.displayHr = 108; state.stress = 45;
-        state.cooldownOutZoneUntil = 0; state.peakZoneReached = false;
         state.wanted = 2;
         state.wantedZone = 'blue_circles';
         state.inSight = false;
-        state.playerInZone = true;
         state.heat = { hanger: true, witness: true, car: true };
         state.battery = 84; state.trailBattery = 84; state.stepsPct = 92; state.focusPct = 76;
       } else if (preset === 'red_circles_sight') {
         state.mode = 'auto';
         state.hr = 136; state.displayHr = 136; state.stress = 78;
-        state.cooldownOutZoneUntil = 0; state.peakZoneReached = false;
         state.wanted = 4;
         state.wantedZone = 'red_circles';
         state.inSight = true;
-        state.playerInZone = true;
         state.heat = { hanger: true, witness: true, car: false };
         state.battery = 84; state.trailBattery = 84; state.stepsPct = 92; state.focusPct = 76;
       } else if (preset === 'red_circles_lost') {
         state.mode = 'auto';
         state.hr = 128; state.displayHr = 128; state.stress = 40;
-        state.cooldownOutZoneUntil = 0; state.peakZoneReached = false;
         state.wanted = 4;
         state.wantedZone = 'red_circles';
         state.inSight = false;
-        state.playerInZone = true;
         state.heat = { hanger: true, witness: true, car: false };
         state.battery = 84; state.trailBattery = 84; state.stepsPct = 92; state.focusPct = 76;
       } else if (preset === 'red_zone_in') {
         state.mode = 'auto';
         state.hr = 162; state.displayHr = 162; state.stress = 85;
-        state.cooldownOutZoneUntil = 0; state.peakZoneReached = true;
         state.wanted = 5;
         state.wantedZone = 'red_zone';
         state.inSight = false;
-        state.playerInZone = true;
         state.heat = { hanger: true, witness: true, car: true };
         state.battery = 84; state.trailBattery = 84; state.stepsPct = 92; state.focusPct = 76;
       } else if (preset === 'red_zone_hollow') {
@@ -1539,26 +1564,14 @@
         state.wanted = 5;
         state.wantedZone = 'red_zone';
         state.inSight = false;
-        state.playerInZone = true;
         state.heat = { hanger: false, witness: false, car: false };
-        state.battery = 84; state.trailBattery = 84; state.stepsPct = 92; state.focusPct = 76;
-      } else if (preset === 'red_zone_out') {
-        enterManualMode(4);
-        state.hr = 62; state.displayHr = 62; state.stress = 25;
-        state.wanted = 5;
-        state.wantedZone = 'red_zone';
-        state.inSight = false;
-        state.playerInZone = false;
-        state.heat = { hanger: true, witness: true, car: false };
         state.battery = 84; state.trailBattery = 84; state.stepsPct = 92; state.focusPct = 76;
       } else if (preset === 'low_alert') {
         state.mode = 'auto';
         state.hr = 104; state.displayHr = 104; state.stress = 55;
-        state.cooldownOutZoneUntil = 0; state.peakZoneReached = false;
         state.wanted = 2;
         state.wantedZone = 'blue_circles';
         state.inSight = false;
-        state.playerInZone = true;
         state.heat = { hanger: true, witness: true, car: false };
         state.battery = 12; state.trailBattery = 12;
         state.stepsPct = 0; state.staminaExhausted = true;
@@ -1625,20 +1638,6 @@
         }`;
       });
 
-      const inZoneWrap = document.getElementById('inZoneWrap');
-      if (inZoneWrap) {
-        const isRedZone = state.wantedZone === 'red_zone' && state.wanted >= 1;
-        inZoneWrap.className = `flex flex-wrap items-center justify-between gap-2 pt-1 text-xs ${isRedZone ? 'opacity-100' : 'opacity-45'}`;
-      }
-      document.querySelectorAll('.inzone-btn').forEach(btn => {
-        const active = String(state.playerInZone) === btn.dataset.inzone;
-        btn.className = `inzone-btn px-2.5 py-1 rounded border transition-colors cursor-pointer ${
-          active && state.wantedZone === 'red_zone'
-            ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)] font-medium'
-            : 'bg-transparent text-[var(--muted-foreground)] border-[var(--border)]'
-        }`;
-      });
-
       const isManual = state.mode === 'manual';
       const modeBadge = document.getElementById('modeBadge');
       const statusDot = document.getElementById('logicStatusDot');
@@ -1680,16 +1679,16 @@
           statusEl.textContent = '当前状态：AOD 息屏低功耗预览 · 1.86% OPR · 极简时间与粉红分割线';
         } else if (!wEval.active) {
           statusEl.textContent = `${modePrefix} · 正常待机 (0★) · 地图无通缉覆盖 · 警方线索熄灭 · ${targetHr} BPM`;
+        } else if (wEval.litStars === 6) {
+          const zLabel = state.wantedZone === 'red_zone' ? '红色巡逻块' : state.wantedZone === 'red_circles' ? (state.inSight ? '警察目视内 · 红蓝双闪' : '脱离目视 · 纯红双圆') : '双蓝圈搜索';
+          statusEl.textContent = `${modePrefix} · ${zLabel} · 6★ → 固定实心白星（绝不变红/绝不空心）· ${targetHr} BPM`;
         } else if (state.wantedZone === 'blue_circles') {
           statusEl.textContent = `${modePrefix} · 双蓝圈搜索 · ${state.wanted}★ · 线索 ${wEval.heatCount} 项 → 白色${wEval.isSolidStars ? '实心' : '空心'}星 · ${targetHr} BPM`;
         } else if (state.wantedZone === 'red_circles') {
           const sightLabel = state.inSight ? '警察目视内 · 红蓝双闪' : '脱离目视 · 纯红双圆';
           statusEl.textContent = `${modePrefix} · ${sightLabel} · ${state.wanted}★ · 线索 ${wEval.heatCount} 项 → 白色${wEval.isSolidStars ? '实心' : '空心'}星（绝不变红）`;
-        } else if (state.playerInZone) {
-          statusEl.textContent = `${modePrefix} · 红色地图块 · 主角在区内 · ${state.wanted}★ · 线索 ${wEval.heatCount} 项 → 红色${wEval.isSolidStars ? '实心' : '空心'}星`;
         } else {
-          const coolTag = Date.now() < state.cooldownOutZoneUntil ? '（峰值骤降冷却中）' : '';
-          statusEl.textContent = `${modePrefix} · 红色地图块 · 主角已出区${coolTag} → 0★ 无星 · 62 BPM（NW 巡逻块仍在）`;
+          statusEl.textContent = `${modePrefix} · 红色巡逻块 · ${state.wanted}★ · 线索 ${wEval.heatCount} 项 → 红色${wEval.isSolidStars ? '实心' : '空心'}星 · ${targetHr} BPM`;
         }
       }
 
@@ -1702,13 +1701,13 @@
       document.getElementById('heatStateNote').textContent =
         !wEval.active
           ? '0★ 正常待机（红标熄灭 · 无覆盖）'
+          : wEval.litStars === 6
+          ? '6★ → 固定实心白星'
           : state.wantedZone === 'red_circles'
           ? `${state.inSight ? '红蓝双闪' : '纯红双圆'} · ${wEval.isSolidStars ? '白星实心' : '白星空心'}`
           : state.wantedZone === 'blue_circles'
           ? (wEval.isSolidStars ? '双蓝圈搜索 · 白星实心' : '双蓝圈搜索 · 白星空心')
-          : !state.playerInZone
-          ? '红色巡逻块(已出区) · 无星 0★（巡逻块仍在）'
-          : (wEval.isSolidStars ? '红色巡逻块(区内) · 红星实心' : '红色巡逻块(区内) · 红星空心');
+          : (wEval.isSolidStars ? '红色巡逻块 · 红星实心' : '红色巡逻块 · 红星空心');
       document.getElementById('batVal').textContent = `${state.battery}%`;
       document.getElementById('stepVal').textContent = `${state.stepsPct}%`;
       document.getElementById('focusVal').textContent = `${state.focusPct}%`;
@@ -1734,6 +1733,7 @@
     });
 
     document.getElementById('slHr').addEventListener('input', e => {
+      clearCooldownDemo();
       state.aod = false; state.hudVisible = true; state.activePreset = '';
       state.mode = 'auto';
       state.hr = Number(e.target.value);
@@ -1743,6 +1743,7 @@
       renderScreen();
     });
     document.getElementById('slStress').addEventListener('input', e => {
+      clearCooldownDemo();
       state.aod = false; state.hudVisible = true; state.activePreset = '';
       state.mode = 'auto';
       state.stress = Number(e.target.value);
@@ -1752,17 +1753,22 @@
       renderScreen();
     });
     document.getElementById('btnRapidCooldown').addEventListener('click', () => {
+      clearCooldownDemo();
       state.aod = false; state.hudVisible = true; state.activePreset = '';
       state.mode = 'auto';
-      state.hr = 165;
-      state.stress = 80;
-      evaluateAutoWanted(true);
-      state.hr = 88;
-      state.stress = 22;
-      evaluateAutoWanted(false);
-      syncControlsFromState();
-      updateChrome();
-      renderScreen();
+      const applyStep = (hrVal, stressVal, snap = false) => {
+        if (state.mode !== 'auto') return;
+        state.hr = hrVal;
+        state.stress = stressVal;
+        evaluateAutoWanted(snap);
+        syncControlsFromState();
+        updateChrome();
+        renderScreen();
+      };
+      applyStep(165, 80, true);
+      state.cooldownDemoTimers.push(setTimeout(() => applyStep(132, 42, false), 550));
+      state.cooldownDemoTimers.push(setTimeout(() => applyStep(104, 30, false), 1100));
+      state.cooldownDemoTimers.push(setTimeout(() => applyStep(88, 22, false), 1650));
     });
     document.getElementById('btnPauseManual').addEventListener('click', () => {
       state.manualTimerPaused = !state.manualTimerPaused;
@@ -1782,22 +1788,6 @@
         if (state.wantedZone !== 'red_circles') {
           state.wantedZone = 'red_circles';
           if (state.wanted === 0) state.wanted = 4;
-          state.playerInZone = true;
-        }
-        state.activePreset = '';
-        syncControlsFromState();
-        updateChrome();
-        renderScreen();
-      });
-    });
-    document.querySelectorAll('.inzone-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const nextInZone = btn.dataset.inzone === 'true';
-        enterManualMode(-1);
-        state.playerInZone = nextInZone;
-        if (state.wantedZone !== 'red_zone') {
-          state.wantedZone = 'red_zone';
-          if (state.wanted === 0) state.wanted = 5;
         }
         state.activePreset = '';
         syncControlsFromState();
@@ -1914,6 +1904,13 @@
     }, 1000);
 
     const params = new URLSearchParams(window.location.search);
+    const urlRoute = params.get('routeMode') || params.get('route');
+    if (urlRoute === 'pink' || urlRoute === 'cyan') {
+      state.routeMode = urlRoute;
+    } else if (urlRoute === 'auto') {
+      const hrNow = new Date().getHours();
+      state.routeMode = (hrNow >= 6 && hrNow < 19) ? 'pink' : 'cyan';
+    }
     const urlSightPhase = params.get('sightPhase');
     if (urlSightPhase === 'red' || urlSightPhase === 'blue') {
       state.sightPhaseOverride = urlSightPhase;

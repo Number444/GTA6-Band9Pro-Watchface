@@ -72,22 +72,22 @@
     },
     "clock": {
       "x": 20,
-      "y": 114,
-      "digit_w": 24,
-      "digit_h": 46,
-      "colon_w": 10,
-      "sec_w": 9,
-      "sec_h": 16,
-      "date_y": 168
+      "y": 128,
+      "digit_w": 28,
+      "digit_h": 54,
+      "colon_w": 12,
+      "sec_w": 10,
+      "sec_h": 18,
+      "date_y": 189
     },
     "telemetry": {
       "right_x": 316,
-      "row1_y": 118,
-      "row2_y": 145,
-      "digit_w": 13,
-      "digit_h": 21,
-      "badge_d": 21,
-      "gap_x": 6,
+      "row1_y": 140,
+      "row2_y": 167,
+      "digit_w": 14,
+      "digit_h": 24,
+      "badge_d": 24,
+      "gap_x": 5,
       "gauge_step_pct": 10
     },
     "header_card": {

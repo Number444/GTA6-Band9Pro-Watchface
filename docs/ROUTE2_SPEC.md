@@ -12,10 +12,16 @@ Exact state progression order:
 | `blue_circles` | Borderless dual concentric cobalt-blue circles | **WHITE** (`#FFFFFF`, solid if `≥1` clue checked, hollow if `0`) | Active per clues | Live HR |
 | `red_circles` (`inSight = true`) | Borderless dual concentric circles alternating **as a unified pair (all-red ↔ all-blue)** — never split inner/outer colors | **WHITE** (`#FFFFFF`, solid/hollow per clues — **never red**) | Active per clues | Live HR |
 | `red_circles` (`inSight = false`) | Borderless dual concentric **solid crimson-red circles** | **WHITE** (`#FFFFFF`, solid/hollow per clues — **never red**) | Active per clues | Live HR |
-| `red_zone` (`playerInZone = true`) | Street-grid patrol polygon w/ `1.8px` `#881318` border | **RED** (`#EF4444`, solid if `≥1` clue checked, hollow if `0`) | Active per clues | Live HR |
-| `red_zone` (`playerInZone = false`) | `#881318`-bordered NW patrol polygon remains outside chevron | **`0★` lit** (unlit) | Dimmed | Resting **`62` BPM** |
+| `red_zone` | Street-grid patrol polygon w/ `1.8px` `#881318` border | **RED** (`#EF4444`, solid/hollow per clues) for `1–5★`; **`6★` ONLY appears as SOLID WHITE (`#FFFFFF`)** (never red, never hollow, even with `0` clues) | Active per clues | Live HR |
+
+> **6★ 固定实心白星 Rule:** Whenever `litStars === 6` (highest wanted level), all 6 stars are enforced as **solid white** (`#FFFFFF`) regardless of zone (`red_zone` included) or clue count (`0` clues included).
 
 > **Vitals Divider Rule:** Only the top-left **Health (Pink)** bar renders a 50% vertical divider (`#FFFFFF` normally, `#EF4444` at `≤20%`). **Stamina (Mint)** and **Focus (Purple)** have **zero** midpoint dividers in both normal and `0%` depleted states.
+
+> **Day / Night Minimap GPS Route Rule:** Both daytime and nighttime routes are **clean solid static strokes** fading near the player chevron (ZERO flowing shimmer/dashes):
+> - **Daytime (`06:00–18:59`)**: Solid **Pink (`#FF2D95`)** mission route ending at the pink circular **`BD`** badge.
+> - **Nighttime (`19:00–05:59`)**: Solid **Cyan (`#36F2D9`)** waypoint route ending at a **Gun Shop pistol icon** on a dark disc surrounded by a **cyan 4-arc target reticle** (no pink `BD` badge).
+> - Tapping the minimap (`#tapMinimap`) toggles directly between `pink` (Daytime `BD`) and `cyan` (Nighttime Gun Shop) — initialized automatically from current local hour (`06:00–18:59` → `pink`, `19:00–05:59` → `cyan`, zero `'off'` state). In the `.bin` build, `minimap_route` binds `Shape="31"` `ImageList` to `SRC 0811` (Hour) for automatic 06:00 / 19:00 switching.
 
 ---
 
@@ -29,10 +35,10 @@ Driven by **Heart Rate (`55–185 BPM`)** and **Stress (`0–100`)** with hyster
 | `idle` | `≥ 95` → `blue_circles`<br>`≥ 120` → `red_circles`<br>`≥ 150` → `red_zone` | `< 95` | — | `0★` |
 | `blue_circles` | `≥ 120` → `red_circles`<br>`≥ 150` → `red_zone` | `90 – 119` | `< 90` → `idle` | `1★` (`<107`), `2★` (`≥107`), white |
 | `red_circles` | `≥ 150` → `red_zone` | `112 – 149` | `< 112` → `blue_circles`<br>`< 90` → `idle` | `3★` (`<135`), `4★` (`≥135`), **white**;<br>`inSight = true` when `stress ≥ 65` or HR rapid rise (`+8 BPM` in `1.6s`), else `false` |
-| `red_zone` (`inZone`) | — | `≥ 142` | `< 142` → `red_circles`<br>`< 112` → `blue_circles`<br>`< 90` → `idle` | `5★` (`<166`), `6★` (`≥166`), red |
+| `red_zone` | — | `≥ 142` | `< 142` → `red_circles`<br>`< 112` → `blue_circles`<br>`< 90` → `idle` | `5★` (`<166`, red), **`6★` (`≥166`, fixed solid white)** |
 
-- **Rapid Peak Cool-Down (`≥ 150 → < 110`):** If HR drops from peak `red_zone` (`≥ 150` within recent `4.5s`) directly below `110 BPM`, the state machine briefly visits `red_zone` out-of-zone (`playerInZone = false`, `0★`, dimmed clues, `62 BPM`, NW patrol polygon visible) for `~2.6s` before settling to `idle` (or current HR's state if raised).
-- **Smooth Wallet Readout:** The bottom-right Wallet numeric display smoothly tracks live HR (and drops to `62` when `red_zone` out-of-zone).
+- **Clean Hysteresis Cool-Down (`≥ 150 → < 142 / < 112 / < 90`):** Dropping HR from peak `red_zone` (`≥ 150`) transitions directly down the hysteresis ladder (`红块 → 双红圆 → 双蓝圈 → 正常`) with zero artificial out-of-zone detour.
+- **Smooth Wallet Readout:** The bottom-right Wallet numeric display smoothly tracks live HR (`55–185 BPM`).
 
 ### 2.2 Manual Override (`#tapWantedArea` Tap) & 15s Auto-Return
 Tapping the top-right wanted star region (`#tapWantedArea`) switches `state.mode = 'manual'`, starts a **15-second auto-return countdown** (displayed strictly in the debug panel, never on the watchface screen), and cycles in exact order:
@@ -40,10 +46,9 @@ Tapping the top-right wanted star region (`#tapWantedArea`) switches `state.mode
 1. `双蓝圈 (白星)`
 2. `红蓝双闪 (目视·白星)`
 3. `纯红双圆 (脱离·白星)`
-4. `红块·区内 (红星)`
-5. `红块·出区 (无星)`
-6. `无星 (正常)`
-7. `回归自动 (Auto)`
+4. `红块 (红星)`
+5. `无星 (正常)`
+6. `回归自动 (Auto)`
 
 ---
 

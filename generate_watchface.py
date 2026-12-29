@@ -225,8 +225,9 @@ def make_wanted_stars_sprites(out_dir: Path, cfg: dict) -> list[tuple[int, str]]
         fname = f"wanted_{count}.png"
         im = Image.new("RGBA", (total_w * SS, sz * SS), (0, 0, 0, 0))
         dr = ImageDraw.Draw(im)
-        # Strict star color rule: white in blue_circles (1-2*) and red_circles (3-4*); red ONLY in red_zone (5-6*)
-        is_red = count >= 5
+        # Strict star color rule: white in blue_circles (1-2*) and red_circles (3-4*); red in red_zone 5*;
+        # 6* ONLY appears as SOLID WHITE (never red, never hollow).
+        is_red = count == 5
         lit_col = hex_rgba(pal["star_red"]) if is_red else hex_rgba(pal["star_white"])
         dim_outline = hex_rgba(pal["star_dim"], 90)
 
@@ -286,45 +287,57 @@ def make_heat_badges(out_dir: Path, cfg: dict) -> dict[str, list[tuple[int, str]
 
 def make_arc_gauge_sprites(out_dir: Path, name: str, d: int, arc_color: tuple[int, int, int, int], icon_kind: str, step_pct: int = 10) -> list[tuple[int, str]]:
     entries = []
+    is_tel = icon_kind in ("buckme", "wallet")
     for pct in range(0, 101, step_pct):
         fname = f"gauge_{name}_{pct}.png"
         im = Image.new("RGBA", (d * SS, d * SS), (0, 0, 0, 0))
         dr = ImageDraw.Draw(im)
         c = d * SS / 2
-        disc_r = (d * 0.45) * SS
-        dr.ellipse((c - disc_r, c - disc_r, c + disc_r, c + disc_r), fill=(16, 18, 26, 228), outline=(255, 255, 255, 24), width=max(1, int(0.7 * SS)))
+        disc_r = (d * 0.47) * SS
+        disc_fill = (16, 18, 25, 242)
+        dr.ellipse((c - disc_r, c - disc_r, c + disc_r, c + disc_r), fill=disc_fill, outline=(255, 255, 255, 20), width=max(1, int(0.6 * SS)))
 
-        ring_r = (d * 0.39) * SS
-        track_c = (arc_color[0], arc_color[1], arc_color[2], 38)
-        w = max(2, int(2.0 * SS))
+        ring_r = (d * 0.425) * SS
+        track_c = (arc_color[0], arc_color[1], arc_color[2], 26 if is_tel else 32)
+        w = max(2, int(1.55 * SS))
         dr.ellipse((c - ring_r, c - ring_r, c + ring_r, c + ring_r), outline=track_c, width=w)
         if pct > 0:
             end_deg = -90 + (360.0 * max(5, pct) / 100.0)
             dr.arc((c - ring_r, c - ring_r, c + ring_r, c + ring_r), start=-90, end=end_deg, fill=arc_color, width=w)
 
-        # Center icons
+        # Center icons (crisp solid geometric silhouettes with clean negative cutouts)
         if icon_kind == "buckme":
-            dr.rectangle((c - 2.6 * SS, c - 4.5 * SS, c - 0.8 * SS, c + 3.6 * SS), fill=arc_color)
-            dr.ellipse((c - 2.4 * SS, c - 1.6 * SS, c + 3.4 * SS, c + 3.8 * SS), fill=arc_color)
-            dr.ellipse((c - 0.5 * SS, c - 0.1 * SS, c + 1.9 * SS, c + 2.3 * SS), fill=(16, 18, 26, 240))
+            dr.rectangle((c - 2.4 * SS, c - 4.4 * SS, c - 0.7 * SS, c + 3.4 * SS), fill=arc_color)
+            dr.rectangle((c - 3.6 * SS, c - 4.2 * SS, c - 2.2 * SS, c - 2.8 * SS), fill=arc_color)
+            dr.ellipse((c - 2.2 * SS, c - 1.5 * SS, c + 3.2 * SS, c + 3.6 * SS), fill=arc_color)
+            dr.ellipse((c - 0.4 * SS, c, c + 1.8 * SS, c + 2.2 * SS), fill=disc_fill)
         elif icon_kind == "wallet":
             wc = (110, 231, 183, 255)
-            dr.rounded_rectangle((c - 3.8 * SS, c - 1.8 * SS, c + 3.8 * SS, c + 3.4 * SS), radius=0.9 * SS, fill=wc)
-            dr.rectangle((c - 3.4 * SS, c - 3.2 * SS, c + 3.2 * SS, c - 2.0 * SS), fill=(110, 231, 183, 210))
-            dr.rounded_rectangle((c + 0.9 * SS, c - 0.1 * SS, c + 4.0 * SS, c + 1.7 * SS), radius=0.8 * SS, fill=(16, 18, 26, 240))
-            dr.ellipse((c + 1.5 * SS, c + 0.4 * SS, c + 2.5 * SS, c + 1.4 * SS), fill=wc)
+            dr.rounded_rectangle((c - 3.9 * SS, c - 1.7 * SS, c + 3.9 * SS, c + 3.3 * SS), radius=0.8 * SS, fill=wc)
+            dr.rectangle((c - 3.4 * SS, c - 3.1 * SS, c + 3.2 * SS, c - 1.9 * SS), fill=(110, 231, 183, 215))
+            dr.rounded_rectangle((c + 1.1 * SS, c - 0.1 * SS, c + 4.1 * SS, c + 1.7 * SS), radius=0.7 * SS, fill=disc_fill)
+            dr.ellipse((c + 1.7 * SS, c + 0.4 * SS, c + 2.6 * SS, c + 1.3 * SS), fill=wc)
         elif icon_kind == "engine":
-            dr.rounded_rectangle((c - 3.4 * SS, c - 2.0 * SS, c + 2.4 * SS, c + 2.6 * SS), radius=0.8 * SS, outline=arc_color, width=max(1, int(1.2 * SS)))
-            dr.line((c - 1.8 * SS, c - 3.4 * SS, c + 1.8 * SS, c - 3.4 * SS), fill=arc_color, width=max(1, int(1.2 * SS)))
-            dr.line((c + 2.4 * SS, c - 0.6 * SS, c + 3.8 * SS, c + 0.8 * SS), fill=arc_color, width=max(1, int(1.2 * SS)))
+            dr.rounded_rectangle((c - 2.2 * SS, c - 4.4 * SS, c + 2.2 * SS, c - 3.1 * SS), radius=0.3 * SS, fill=arc_color)
+            dr.rectangle((c - 0.7 * SS, c - 3.1 * SS, c + 0.7 * SS, c - 1.9 * SS), fill=arc_color)
+            dr.polygon([
+                (c - 3.5 * SS, c - 1.9 * SS), (c + 2.5 * SS, c - 1.9 * SS),
+                (c + 3.5 * SS, c - 0.8 * SS), (c + 3.5 * SS, c + 2.3 * SS),
+                (c + 2.2 * SS, c + 3.5 * SS), (c - 1.8 * SS, c + 3.5 * SS),
+                (c - 3.0 * SS, c + 2.4 * SS), (c - 3.8 * SS, c + 2.4 * SS),
+                (c - 3.8 * SS, c - 1.2 * SS),
+            ], fill=arc_color)
+            dr.rounded_rectangle((c - 5.2 * SS, c - 1.0 * SS, c - 4.1 * SS, c + 2.2 * SS), radius=0.3 * SS, fill=arc_color)
+            dr.rounded_rectangle((c + 4.0 * SS, c - 0.6 * SS, c + 5.2 * SS, c + 2.0 * SS), radius=0.3 * SS, fill=arc_color)
+            dr.rounded_rectangle((c - 1.5 * SS, c - 0.2 * SS, c + 1.6 * SS, c + 1.4 * SS), radius=0.3 * SS, fill=disc_fill)
         elif icon_kind == "fuel":
-            dr.rounded_rectangle((c - 3.2 * SS, c - 3.6 * SS, c + 1.8 * SS, c + 3.6 * SS), radius=0.8 * SS, outline=arc_color, width=max(1, int(1.2 * SS)))
-            dr.rectangle((c - 2.0 * SS, c - 2.4 * SS, c + 0.6 * SS, c - 0.4 * SS), fill=arc_color)
-            dr.line((c + 1.8 * SS, c - 1.8 * SS, c + 3.4 * SS, c + 2.2 * SS), fill=arc_color, width=max(1, int(1.1 * SS)))
+            dr.rounded_rectangle((c - 4.0 * SS, c - 4.4 * SS, c + 1.6 * SS, c + 4.2 * SS), radius=0.8 * SS, fill=arc_color)
+            dr.rounded_rectangle((c - 2.9 * SS, c - 3.2 * SS, c + 0.5 * SS, c - 0.7 * SS), radius=0.3 * SS, fill=disc_fill)
+            dr.rounded_rectangle((c - 4.6 * SS, c + 3.5 * SS, c + 2.2 * SS, c + 4.6 * SS), radius=0.3 * SS, fill=arc_color)
+            dr.line([(c + 1.6 * SS, c - 2.1 * SS), (c + 3.2 * SS, c - 2.1 * SS), (c + 3.8 * SS, c - 1.3 * SS), (c + 3.8 * SS, c + 2.5 * SS), (c + 2.4 * SS, c + 2.5 * SS), (c + 2.4 * SS, c + 0.2 * SS), (c + 1.6 * SS, c + 0.2 * SS)], fill=arc_color, width=max(2, int(1.15 * SS)), joint="curve")
         elif icon_kind == "boost":
-            # Double upward chevron
-            for dy in (-1.4 * SS, 1.8 * SS):
-                dr.line([(c - 3.0 * SS, c + dy + 1.4 * SS), (c, c + dy - 1.4 * SS), (c + 3.0 * SS, c + dy + 1.4 * SS)], fill=(255, 255, 255, 255), width=max(2, int(1.5 * SS)), joint="curve")
+            for dy in (-1.3 * SS, 1.8 * SS):
+                dr.line([(c - 3.0 * SS, c + dy + 1.3 * SS), (c, c + dy - 1.3 * SS), (c + 3.0 * SS, c + dy + 1.3 * SS)], fill=(255, 255, 255, 255), width=max(2, int(1.55 * SS)), joint="curve")
 
         im.resize((d, d), Image.Resampling.LANCZOS).save(out_dir / fname)
         entries.append((pct, fname))
@@ -343,11 +356,29 @@ def make_header_card(out_dir: Path, cfg: dict) -> str:
     dr.rectangle((SS, (h - bh) * SS, w * SS - SS, h * SS - SS), fill=(8, 10, 14, 195))
     dr.line((SS, (h - bh) * SS, w * SS - SS, (h - bh) * SS), fill=(255, 255, 255, 22), width=SS)
 
-    # Faint centered shield watermark
+    # Faint centered GTA 6 "VI" gray-white silhouette watermark
     cx = (w / 2) * SS
-    cy = ((h - bh) * 0.52) * SS
-    dr.polygon([(cx - 18 * SS, cy - 12 * SS), (cx + 18 * SS, cy - 12 * SS), (cx + 15 * SS, cy + 4 * SS), (cx, cy + 14 * SS), (cx - 15 * SS, cy + 4 * SS)], fill=(255, 255, 255, 22))
-    dr.polygon([(cx - 8 * SS, cy - 8 * SS), (cx + 8 * SS, cy - 8 * SS), (cx + 6 * SS, cy + 3 * SS), (cx, cy + 9 * SS), (cx - 6 * SS, cy + 3 * SS)], fill=(24, 27, 34, 200))
+    wy = ((h - bh) * 0.50) * SS
+    vx0 = cx - 30 * SS
+    vy0 = wy - 16 * SS
+    # Bold geometric "V" + "I"
+    v_poly = [
+        (vx0 + 4 * SS, vy0 + 2 * SS), (vx0 + 14 * SS, vy0 + 2 * SS),
+        (vx0 + 22 * SS, vy0 + 21 * SS), (vx0 + 30 * SS, vy0 + 2 * SS),
+        (vx0 + 40 * SS, vy0 + 2 * SS), (vx0 + 26 * SS, vy0 + 31 * SS),
+        (vx0 + 18 * SS, vy0 + 31 * SS),
+    ]
+    i_poly = [
+        (vx0 + 43 * SS, vy0 + 2 * SS), (vx0 + 55 * SS, vy0 + 2 * SS),
+        (vx0 + 55 * SS, vy0 + 7 * SS), (vx0 + 52.5 * SS, vy0 + 7 * SS),
+        (vx0 + 52.5 * SS, vy0 + 26 * SS), (vx0 + 55 * SS, vy0 + 26 * SS),
+        (vx0 + 55 * SS, vy0 + 31 * SS), (vx0 + 43 * SS, vy0 + 31 * SS),
+        (vx0 + 43 * SS, vy0 + 26 * SS), (vx0 + 45.5 * SS, vy0 + 26 * SS),
+        (vx0 + 45.5 * SS, vy0 + 7 * SS), (vx0 + 43 * SS, vy0 + 7 * SS),
+    ]
+    vi_col = (226, 232, 240, 34)
+    dr.polygon(v_poly, fill=vi_col)
+    dr.polygon(i_poly, fill=vi_col)
 
     f1 = find_font(["segoeui.ttf", "arial.ttf"], 10 * SS)
     f2 = find_font(["segoeuib.ttf", "arialbd.ttf"], 13 * SS)
@@ -367,10 +398,9 @@ def make_minimap_assets(out_dir: Path, cfg: dict) -> tuple[str, list[tuple[int, 
     w, h, rad = mc["w"], mc["h"], mc["radius"]
     sy = h / 148.0
 
-    # 1. Base matte dark-charcoal Vice City street map
+    # 1. Base matte dark-charcoal Vice City vector street map (v8 crisp radar + sleek ocean causeway)
     base_name = "minimap_base.png"
     im = Image.new("RGBA", (w * SS, h * SS), (0, 0, 0, 0))
-    dr = ImageDraw.Draw(im)
 
     # Rounded mask
     mask = Image.new("L", (w * SS, h * SS), 0)
@@ -407,31 +437,21 @@ def make_minimap_assets(out_dir: Path, cfg: dict) -> tuple[str, list[tuple[int, 
         for pts in paths:
             cd.line([(x * SS, y * sy * SS) for x, y in pts], fill=col, width=int(width * SS), joint="curve")
 
-    # Pass 1: casing; Pass 2: road fill
+    # Pass 1: dark casing; Pass 2: clean road fills + sleek modern dual-lane causeway (zero railroad-tie crossbars)
     draw_paths(side_streets, 4.2, (25, 28, 34, 255))
     draw_paths(arterials, 6.4, (25, 28, 34, 255))
-    draw_paths(highways, 8.2, (25, 28, 34, 255))
+    draw_paths(highways, 8.6, (25, 28, 34, 255))
     cd.ellipse(((104 - 10) * SS, (56 * sy - 10) * SS, (104 + 10) * SS, (56 * sy + 10) * SS), outline=(25, 28, 34, 255), width=int(6.4 * SS))
 
     draw_paths(side_streets, 2.3, (67, 72, 84, 255))
     draw_paths(arterials, 4.3, (90, 96, 110, 255))
-    draw_paths(highways, 5.8, (112, 119, 135, 255))
+    draw_paths(highways, 6.6, (72, 80, 95, 255))
+    draw_paths(highways, 5.0, (112, 119, 135, 255))
     cd.ellipse(((104 - 10) * SS, (56 * sy - 10) * SS, (104 + 10) * SS, (56 * sy + 10) * SS), outline=(90, 96, 110, 255), width=int(4.3 * SS))
     cd.ellipse(((104 - 6.8) * SS, (56 * sy - 6.8) * SS, (104 + 6.8) * SS, (56 * sy + 6.8) * SS), fill=(38, 51, 47, 255))
-    draw_paths(highways, 0.9, (25, 28, 34, 255))
+    draw_paths(highways, 0.95, (29, 34, 44, 255))
 
-    # Pink GPS route + BD blip + orange diamond + player chevron
-    gps = [(139, 116), (139, 62), (116, 62), (108, 48), (96, 32), (176, 32), (218, 44)]
-    draw_paths([gps], 4.4, (0, 0, 0, 185))
-    draw_paths([gps], 2.6, hex_rgba(cfg["palette"]["gps_pink"]))
-
-    dx, dy = 218 * SS, 44 * sy * SS
-    dr_r = 7.2 * SS
-    cd.ellipse((dx - dr_r, dy - dr_r, dx + dr_r, dy + dr_r), fill=hex_rgba(cfg["palette"]["blip_bd"]), outline=(13, 15, 20, 255), width=int(1.6 * SS))
-    f_bd = find_font(["segoeuib.ttf", "arialbd.ttf"], 7 * SS)
-    bb = cd.textbbox((0, 0), "BD", font=f_bd)
-    cd.text((dx - (bb[2] - bb[0]) / 2 - bb[0], dy - (bb[3] - bb[1]) / 2 - bb[1]), "BD", font=f_bd, fill=(11, 13, 18, 255))
-
+    # Orange diamond + player chevron on clean base map
     ox, oy = 66 * SS, 86 * sy * SS
     cd.polygon([(ox, oy - 5 * SS), (ox + 5 * SS, oy), (ox, oy + 5 * SS), (ox - 5 * SS, oy)], fill=hex_rgba(cfg["palette"]["blip_diamond"]), outline=(11, 13, 18, 255), width=int(1.2 * SS))
 
@@ -441,6 +461,75 @@ def make_minimap_assets(out_dir: Path, cfg: dict) -> tuple[str, list[tuple[int, 
 
     im.paste(canvas, (0, 0), mask)
     im.resize((w, h), Image.Resampling.LANCZOS).save(out_dir / base_name)
+
+    # 1b. Day/Night Static Solid GPS Routes (06:00-18:59 Pink+BD; 19:00-05:59 Cyan #36F2D9 + GunShop pin; BOTH on land OUTSIDE wanted circles & red_zone)
+    route_entries = []
+    gps_pink = [(139, 106), (139, 62), (114, 62), (104, 46), (97, 32), (47, 32), (46, 62), (20, 62)]
+    gps_cyan = [(139, 106), (139, 62), (97, 62), (96, 116), (20, 116)]
+    for key_hr, r_name, is_cyan in ((0, "night_cyan", True), (6, "day_pink", False), (19, "night_cyan", True)):
+        fname = f"minimap_route_{r_name}.png"
+        if key_hr in (0, 6) or not (out_dir / fname).exists():
+            rt = Image.new("RGBA", (w * SS, h * SS), (0, 0, 0, 0))
+            rd = ImageDraw.Draw(rt)
+            gps_pts = gps_cyan if is_cyan else gps_pink
+            pts_scaled = [(x * SS, y * sy * SS) for x, y in gps_pts]
+            dx, dy = gps_pts[-1][0] * SS, gps_pts[-1][1] * sy * SS
+
+            # Stem fade from top edge of player chevron up to first turn
+            stem = Image.new("RGBA", (w * SS, h * SS), (0, 0, 0, 0))
+            sd = ImageDraw.Draw(stem)
+            col = (54, 242, 217, 255) if is_cyan else hex_rgba(cfg["palette"]["gps_pink"])
+            sd.line(pts_scaled[:2], fill=(0, 0, 0, 185), width=int(4.4 * SS), joint="curve")
+            sd.line(pts_scaled[:2], fill=col, width=int(2.6 * SS), joint="curve")
+            stem_a = stem.split()[3]
+            ramp = Image.new("L", (w * SS, h * SS), 255)
+            rp = ramp.load()
+            y0_fade, y1_fade = int(106 * sy * SS), int(84 * sy * SS)
+            for yy in range(y1_fade, min(h * SS, y0_fade + 1)):
+                t = max(0.0, min(1.0, (y0_fade - yy) / max(1, y0_fade - y1_fade)))
+                val = int(255 * t)
+                for xx in range(int(132 * SS), int(146 * SS)):
+                    rp[xx, yy] = val
+            stem_a = Image.composite(stem_a, Image.new("L", (w * SS, h * SS), 0), ramp)
+            stem.putalpha(stem_a)
+            rt.alpha_composite(stem)
+
+            # Solid opaque path from first turn into destination marker
+            rd.line(pts_scaled[1:], fill=(0, 0, 0, 185), width=int(4.4 * SS), joint="curve")
+            rd.line(pts_scaled[1:], fill=col, width=int(2.6 * SS), joint="curve")
+
+            if is_cyan:
+                rr = 11.4 * SS
+                rcy = dy - 0.5 * SS
+                for a0, a1 in ((18, 72), (108, 162), (198, 252), (288, 342)):
+                    rd.arc((dx - rr, rcy - rr, dx + rr, rcy + rr), start=a0, end=a1, fill=(54, 242, 217, 255), width=max(2, int(1.5 * SS)))
+                # GTA 6 Gun Shop ("威望军火") rounded-square pin w/ bottom pointer
+                pw, ph_top, ph_bot, pr = 6.0 * SS, 6.4 * SS, 3.6 * SS, 2.2 * SS
+                pin_outline = (20, 24, 32, 255)
+                pin_fill = (243, 225, 220, 255)
+                rd.rounded_rectangle((dx - pw, dy - ph_top, dx + pw, dy + ph_bot), radius=pr, fill=pin_fill, outline=pin_outline, width=max(2, int(1.2 * SS)))
+                rd.polygon([(dx - 2.4 * SS, dy + ph_bot - 0.6 * SS), (dx + 2.4 * SS, dy + ph_bot - 0.6 * SS), (dx, dy + 7.0 * SS)], fill=pin_fill, outline=pin_outline, width=max(2, int(1.2 * SS)))
+                rd.polygon([(dx - 2.0 * SS, dy + ph_bot - 1.2 * SS), (dx + 2.0 * SS, dy + ph_bot - 1.2 * SS), (dx, dy + 5.8 * SS)], fill=pin_fill)
+                rd.rectangle((dx - 3.6 * SS, dy + ph_bot - 2.2 * SS, dx + 3.6 * SS, dy + ph_bot - 0.5 * SS), fill=pin_fill)
+
+                pistol = [
+                    (dx - 3.5 * SS, dy - 3.3 * SS), (dx + 3.8 * SS, dy - 3.3 * SS),
+                    (dx + 3.8 * SS, dy - 1.3 * SS), (dx - 0.1 * SS, dy - 1.3 * SS),
+                    (dx - 0.9 * SS, dy + 1.9 * SS), (dx - 3.2 * SS, dy + 1.9 * SS),
+                    (dx - 2.0 * SS, dy - 1.3 * SS), (dx - 3.5 * SS, dy - 1.3 * SS),
+                ]
+                rd.polygon(pistol, fill=pin_outline)
+                rd.line([(dx - 1.0 * SS, dy - 1.3 * SS), (dx - 0.4 * SS, dy), (dx + 0.8 * SS, dy), (dx + 1.1 * SS, dy - 1.3 * SS)], fill=pin_outline, width=max(1, int(0.85 * SS)))
+            else:
+                dr_r = 7.2 * SS
+                rd.ellipse((dx - dr_r, dy - dr_r, dx + dr_r, dy + dr_r), fill=hex_rgba(cfg["palette"]["blip_bd"]), outline=(13, 15, 20, 255), width=int(1.6 * SS))
+                f_bd = find_font(["segoeuib.ttf", "arialbd.ttf"], 7 * SS)
+                bb = rd.textbbox((0, 0), "BD", font=f_bd)
+                rd.text((dx - (bb[2] - bb[0]) / 2 - bb[0], dy - (bb[3] - bb[1]) / 2 - bb[1]), "BD", font=f_bd, fill=(11, 13, 18, 255))
+            rt_clipped = Image.new("RGBA", (w * SS, h * SS), (0, 0, 0, 0))
+            rt_clipped.paste(rt, (0, 0), mask)
+            rt_clipped.resize((w, h), Image.Resampling.LANCZOS).save(out_dir / fname)
+        route_entries.append((key_hr, fname))
 
     # 2. Exact 4-State GTA 6 Wanted Zone Overlays (keyed to Route 2 HR thresholds)
     overlay_entries = []
@@ -476,9 +565,15 @@ def make_minimap_assets(out_dir: Path, cfg: dict) -> tuple[str, list[tuple[int, 
     fd = ImageDraw.Draw(fr)
     y0 = 6 * SS
     fd.rounded_rectangle((0, y0, w * SS - 1, fh * SS - 1), radius=rad * SS, outline=(255, 255, 255, 76), width=SS)
-    # Top-left weather moon circle
-    fd.ellipse((8 * SS, y0 + 8 * SS, 25 * SS, y0 + 25 * SS), fill=(16, 20, 28, 195), outline=(255, 255, 255, 52), width=SS)
-    fd.chord((12 * SS, y0 + 12 * SS, 21 * SS, y0 + 21 * SS), 40, 250, fill=(203, 213, 225, 255))
+    # Top-left weather moon circle (19px disc, bold ~65% crescent moon)
+    fd.ellipse((8 * SS, y0 + 8 * SS, 27 * SS, y0 + 27 * SS), fill=(16, 20, 28, 218), outline=(255, 255, 255, 64), width=SS)
+    mx, my = 17.5 * SS, y0 + 17.5 * SS
+    mr = 5.6 * SS
+    moon_im = Image.new("RGBA", (fw * SS, fh * SS), (0, 0, 0, 0))
+    md = ImageDraw.Draw(moon_im)
+    md.ellipse((mx - mr, my - mr, mx + mr, my + mr), fill=(226, 232, 240, 255))
+    md.ellipse((mx - 1.4 * SS, my - mr - 1.8 * SS, mx + mr + 2.8 * SS, my + mr - 2.6 * SS), fill=(0, 0, 0, 0))
+    fr.alpha_composite(moon_im)
     # Centered 12px black-circle N straddling top border
     nx, ny, nr = (w / 2) * SS, y0, 6 * SS
     fd.ellipse((nx - nr, ny - nr, nx + nr, ny + nr), fill=(0, 0, 0, 255), outline=(255, 255, 255, 115), width=SS)
@@ -487,7 +582,7 @@ def make_minimap_assets(out_dir: Path, cfg: dict) -> tuple[str, list[tuple[int, 
     fd.text((nx - (nb[2] - nb[0]) / 2 - nb[0], ny - (nb[3] - nb[1]) / 2 - nb[1]), "N", font=fn, fill=(255, 255, 255, 255))
     fr.resize((fw, fh), Image.Resampling.LANCZOS).save(out_dir / frame_name)
 
-    return base_name, overlay_entries, frame_name
+    return base_name, route_entries, overlay_entries, frame_name
 
 
 def make_week_and_date_sprites(out_dir: Path) -> list[tuple[int, str]]:
@@ -537,16 +632,16 @@ def build_project(cfg: dict) -> tuple[Path, Path, Path]:
 
     # Clock digits + date + mini map clock digits + right telemetry digits
     clk_fonts = ["bahnschrift.ttf", "segoeuib.ttf", "arialbd.ttf"]
-    cash_fonts = ["ariblk.ttf", "seguibl.ttf", "arialbd.ttf"]
+    cash_fonts = ["impact.ttf", "bahnschrift.ttf", "ariblk.ttf"]
     map_fonts = ["segoeui.ttf", "arial.ttf"]
 
-    clk_d = make_digit_sprites(imgs, "clk", lay["clock"]["digit_w"], lay["clock"]["digit_h"], clk_fonts, 44, (255, 255, 255, 255), variation_axes=[700, 85])
-    make_colon_sprite(imgs, "clk_colon.png", lay["clock"]["colon_w"], lay["clock"]["digit_h"], clk_fonts, 40, (255, 255, 255, 255), variation_axes=[700, 85])
-    sec_d = make_digit_sprites(imgs, "sec", lay["clock"]["sec_w"], lay["clock"]["sec_h"], clk_fonts, 14, (255, 255, 255, 185), variation_axes=[700, 85])
+    clk_d = make_digit_sprites(imgs, "clk", lay["clock"]["digit_w"], lay["clock"]["digit_h"], clk_fonts, 52, (255, 255, 255, 255), variation_axes=[700, 85])
+    make_colon_sprite(imgs, "clk_colon.png", lay["clock"]["colon_w"], lay["clock"]["digit_h"], clk_fonts, 48, (255, 255, 255, 255), variation_axes=[700, 85])
+    sec_d = make_digit_sprites(imgs, "sec", lay["clock"]["sec_w"], lay["clock"]["sec_h"], clk_fonts, 16, (255, 255, 255, 185), variation_axes=[700, 85])
     date_d = make_digit_sprites(imgs, "dt", 8, 14, ["segoeuib.ttf", "arialbd.ttf"], 10, (255, 255, 255, 175), shadow=False)
     week_list = make_week_and_date_sprites(imgs)
 
-    cash_d = make_digit_sprites(imgs, "cash", lay["telemetry"]["digit_w"], lay["telemetry"]["digit_h"], cash_fonts, 17, (255, 255, 255, 255))
+    cash_d = make_digit_sprites(imgs, "cash", lay["telemetry"]["digit_w"], lay["telemetry"]["digit_h"], cash_fonts, 22, (255, 255, 255, 255))
     map_d = make_digit_sprites(imgs, "mapc", lay["minimap"]["clock_digit_w"], lay["minimap"]["clock_digit_h"], map_fonts, 11, (255, 255, 255, 240), shadow=False)
     make_colon_sprite(imgs, "mapc_colon.png", 4, lay["minimap"]["clock_digit_h"], map_fonts, 11, (255, 255, 255, 240), shadow=False, y_nudge=-0.5)
 
@@ -559,7 +654,7 @@ def build_project(cfg: dict) -> tuple[Path, Path, Path]:
 
     # Header card & Minimap
     hcard_img = make_header_card(imgs, cfg)
-    map_base, map_wanted, map_frame = make_minimap_assets(imgs, cfg)
+    map_base, map_routes, map_wanted, map_frame = make_minimap_assets(imgs, cfg)
 
     # AOD minimal sprites (<= 8% OPR)
     aod_h_d = make_digit_sprites(aod_imgs, "aod_h", lay["aod"]["digit_w"], lay["aod"]["digit_h"], clk_fonts, 66, (255, 255, 255, 215), shadow=False, outline_only=True)
@@ -587,7 +682,7 @@ def build_project(cfg: dict) -> tuple[Path, Path, Path]:
     comp.alpha_composite(Image.open(imgs / "clk_colon.png"), (cc["x"] + 2 * cc["digit_w"], cc["y"]))
     for i, d in enumerate((3, 9)):
         comp.alpha_composite(Image.open(imgs / f"clk_{d}.png"), (cc["x"] + 2 * cc["digit_w"] + cc["colon_w"] + i * cc["digit_w"], cc["y"]))
-    sec_x = cc["x"] + 4 * cc["digit_w"] + cc["colon_w"] + 4
+    sec_x = cc["x"] + 4 * cc["digit_w"] + cc["colon_w"] + 5
     for i, d in enumerate((5, 8)):
         comp.alpha_composite(Image.open(imgs / f"sec_{d}.png"), (sec_x + i * cc["sec_w"], cc["y"] + cc["digit_h"] - cc["sec_h"] - 2))
     comp.alpha_composite(Image.open(imgs / "week_2.png"), (cc["x"], cc["date_y"]))
@@ -615,6 +710,7 @@ def build_project(cfg: dict) -> tuple[Path, Path, Path]:
 
     mc = lay["minimap"]
     comp.alpha_composite(Image.open(imgs / map_base), (mc["x"], mc["y"]))
+    comp.alpha_composite(Image.open(imgs / "minimap_route_day_pink.png"), (mc["x"], mc["y"]))
     comp.alpha_composite(Image.open(imgs / "minimap_wanted_blue_circles.png"), (mc["x"], mc["y"]))
     comp.alpha_composite(Image.open(imgs / map_frame), (mc["x"], mc["y"] - 6))
     mc_x = mc["x"] + mc["w"] - 10 - (4 * mc["clock_digit_w"] + 4)
@@ -665,8 +761,9 @@ def build_project(cfg: dict) -> tuple[Path, Path, Path]:
         f'<Widget Shape="31" Name="gauge_engine" BitmapList="{fmt_imagelist(g_eng)}" X="{g_start}" Y="{g_y}" Width="{hc["gauge_d"]}" Height="{hc["gauge_d"]}" Alpha="255" Alignment="0" DefaultIndex="8" Index_Src="{src["battery_pct"]}" Spacing="0" Blanking="0" Visible_Src="0" />',
         f'<Widget Shape="31" Name="gauge_fuel" BitmapList="{fmt_imagelist(g_fuel)}" X="{g_start + hc["gauge_d"] + hc["gauge_gap"]}" Y="{g_y}" Width="{hc["gauge_d"]}" Height="{hc["gauge_d"]}" Alpha="255" Alignment="0" DefaultIndex="9" Index_Src="{src["steps_pct"]}" Spacing="0" Blanking="0" Visible_Src="0" />',
         f'<Widget Shape="31" Name="gauge_boost" BitmapList="{fmt_imagelist(g_bst)}" X="{g_start + 2 * (hc["gauge_d"] + hc["gauge_gap"])}" Y="{g_y}" Width="{hc["gauge_d"]}" Height="{hc["gauge_d"]}" Alpha="255" Alignment="0" DefaultIndex="7" Index_Src="{src["calories_pct"]}" Spacing="0" Blanking="0" Visible_Src="0" />',
-        # Bottom Matte Charcoal Vice City Minimap + Wanted Blue Search Overlay + Frame/N + Mini Clock
+        # Bottom Matte Charcoal Vice City Minimap + Day/Night Static Route + Wanted Overlay + Frame/N + Mini Clock
         f'<Widget Shape="30" Name="minimap_base" Bitmap="{map_base}" X="{mc["x"]}" Y="{mc["y"]}" Width="{mc["w"]}" Height="{mc["h"]}" Alpha="255" Visible_Src="0" />',
+        f'<Widget Shape="31" Name="minimap_route" BitmapList="{fmt_imagelist(map_routes)}" X="{mc["x"]}" Y="{mc["y"]}" Width="{mc["w"]}" Height="{mc["h"]}" Alpha="255" Alignment="0" DefaultIndex="1" Index_Src="{src["hour"]}" Spacing="0" Blanking="0" Visible_Src="0" />',
         f'<Widget Shape="31" Name="minimap_wanted" BitmapList="{fmt_imagelist(map_wanted)}" X="{mc["x"]}" Y="{mc["y"]}" Width="{mc["w"]}" Height="{mc["h"]}" Alpha="255" Alignment="0" DefaultIndex="1" Index_Src="{src["heart_rate"]}" Spacing="0" Blanking="0" Visible_Src="0" />',
         f'<Widget Shape="30" Name="minimap_frame" Bitmap="{map_frame}" X="{mc["x"]}" Y="{mc["y"] - 6}" Width="{mc["w"]}" Height="{mc["h"] + 6}" Alpha="255" Visible_Src="0" />',
         f'<Widget Shape="32" Name="map_hour" BitmapList="{map_str}" X="{mc_x}" Y="{mc_y}" Width="{2 * mc["clock_digit_w"]}" Height="{mc["clock_digit_h"]}" Alpha="255" Visible_Src="0" Digits="2" Alignment="0" Value_Src="{src["hour"]}" Spacing="0" Blanking="0" />',
