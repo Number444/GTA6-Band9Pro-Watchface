@@ -82,8 +82,8 @@
     /* Exact Fig 4 Above-Map Info Header Card & Rounded-Rect Minimap */
     .gta-header-card {
       border-radius: 2px;
-      background: rgba(24, 27, 34, 0.90);
-      border: 1px solid rgba(255, 255, 255, 0.10);
+      background: rgba(15, 18, 24, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.12);
       box-shadow: 0 3px 12px rgba(0, 0, 0, 0.58);
       position: relative;
       overflow: hidden;
@@ -91,10 +91,10 @@
     .gta-minimap-wrap {
       position: relative;
       width: 100%;
-      height: 122px;
+      height: 138px;
     }
     .gta-minimap {
-      border-radius: 10px;
+      border-radius: 18px;
       border: 1px solid rgba(255, 255, 255, 0.28);
       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.68);
       position: relative;
@@ -545,13 +545,13 @@
         const fill = isSolid ? color : 'rgba(0,0,0,0.45)';
         const stroke = color;
         const sw = isSolid ? '0.4' : '1.9';
-        return `<svg class="w-[14px] h-[14px] gta-shadow ${cls}" style="animation-delay:${isRed && !isPop ? idx * 65 : 0}ms" viewBox="0 0 24 24">
+        return `<svg class="w-[20px] h-[20px] gta-shadow ${cls}" style="animation-delay:${isRed && !isPop ? idx * 65 : 0}ms" viewBox="0 0 24 24">
           <path d="M12 1.8l3.09 6.26 6.91 1-5 4.87 1.18 6.88L12 17.56l-6.18 3.25L7 13.93 2 9.06l6.91-1z"
             fill="${fill}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="miter"/>
         </svg>`;
       },
 
-      starOff: () => `<svg class="w-[14px] h-[14px] opacity-20 gta-shadow" viewBox="0 0 24 24">
+      starOff: () => `<svg class="w-[20px] h-[20px] opacity-20 gta-shadow" viewBox="0 0 24 24">
         <path d="M12 1.8l3.09 6.26 6.91 1-5 4.87 1.18 6.88L12 17.56l-6.18 3.25L7 13.93 2 9.06l6.91-1z"
           fill="rgba(0,0,0,0.45)" stroke="#94A3B8" stroke-width="1.5"/>
       </svg>`,
@@ -577,25 +577,25 @@
           `
         };
         return `
-          <div class="w-[15.5px] h-[15.5px] rounded-full flex items-center justify-center gta-shadow transition-opacity ${
+          <div class="w-[22px] h-[22px] rounded-full flex items-center justify-center gta-shadow transition-opacity ${
             on ? 'bg-[#7D181E] border border-[#B8323A] heat-active opacity-100' : 'bg-[#1D1619]/65 border border-white/10 opacity-20'
           }">
-            <svg class="w-[10.5px] h-[10.5px]" viewBox="0 0 24 24">${icons[type]}</svg>
+            <svg class="w-[14px] h-[14px]" viewBox="0 0 24 24">${icons[type]}</svg>
           </div>
         `;
       },
 
-      // Exact Fig 4 Vitals circular icon badge (16px circle for 10px tall bar -> 1.6x ratio)
+      // v1.1 Wrist-Readable Vitals circular icon badge (21px circle for 12px tall bar)
       vitalBadge: (type, stateFlag) => {
         if (type === 'heart') {
           const low = Boolean(stateFlag);
           const wrapCls = low
-            ? 'bg-[rgba(69,10,10,0.92)] border-[1.2px] border-[#EF4444]'
+            ? 'bg-[rgba(69,10,10,0.92)] border-[1.3px] border-[#EF4444]'
             : 'bg-[#1C1E25] border border-[#0D0E12]';
           const glyphCls = low ? 'heart-low-glyph' : '';
           return `
-            <div class="w-[16px] h-[16px] rounded-full ${wrapCls} flex items-center justify-center shrink-0 gta-shadow">
-              <svg class="w-[9.5px] h-[9.5px] ${glyphCls}" viewBox="0 0 24 24">
+            <div class="w-[21px] h-[21px] rounded-full ${wrapCls} flex items-center justify-center shrink-0 gta-shadow">
+              <svg class="w-[12.5px] h-[12.5px] ${glyphCls}" viewBox="0 0 24 24">
                 <path d="M12 20.5l-1.35-1.22C5.7 14.8 2.5 11.9 2.5 8.4 2.5 5.6 4.7 3.5 7.4 3.5c1.6 0 3.1.75 4.1 1.95h1c1-1.2 2.5-1.95 4.1-1.95 2.7 0 4.9 2.1 4.9 4.9 0 3.5-3.2 6.4-8.15 10.88L12 20.5z" fill="${low ? '#EF4444' : '#F486B6'}"/>
               </svg>
             </div>
@@ -604,11 +604,11 @@
         if (type === 'bolt') {
           const lowOrZero = Boolean(stateFlag);
           const wrapCls = lowOrZero
-            ? 'bg-[#141E22] border-[1.2px] border-[rgba(226,232,240,0.45)]'
+            ? 'bg-[#141E22] border-[1.3px] border-[rgba(226,232,240,0.45)]'
             : 'bg-[#1C1E25] border border-[#0D0E12]';
           return `
-            <div class="w-[16px] h-[16px] rounded-full ${wrapCls} flex items-center justify-center shrink-0 gta-shadow">
-              <svg class="w-[9.5px] h-[9.5px]" viewBox="0 0 24 24">
+            <div class="w-[21px] h-[21px] rounded-full ${wrapCls} flex items-center justify-center shrink-0 gta-shadow">
+              <svg class="w-[12.5px] h-[12.5px]" viewBox="0 0 24 24">
                 <path d="M13.2 2.5L5.4 13.3h5.3l-.9 8.2 8.8-11.2h-5.4l0-7.8z" fill="#67E8D5"/>
               </svg>
             </div>
@@ -619,8 +619,8 @@
           ? 'bg-[rgba(28,26,38,0.52)] border border-[rgba(148,163,184,0.22)] opacity-[0.48]'
           : 'bg-[#1C1E25] border border-[#0D0E12]';
         return `
-          <div class="w-[16px] h-[16px] rounded-full ${wrapCls} flex items-center justify-center shrink-0 gta-shadow transition-opacity">
-            <svg class="w-[9.5px] h-[9.5px]" viewBox="0 0 24 24">
+          <div class="w-[21px] h-[21px] rounded-full ${wrapCls} flex items-center justify-center shrink-0 gta-shadow transition-opacity">
+            <svg class="w-[12.5px] h-[12.5px]" viewBox="0 0 24 24">
               <path d="M2.5 12s3.6-5.8 9.5-5.8S21.5 12 21.5 12s-3.6 5.8-9.5 5.8S2.5 12 2.5 12z" fill="none" stroke="#9D84F6" stroke-width="2.1"/>
               <circle cx="12" cy="12" r="2.8" fill="#9D84F6"/>
             </svg>
@@ -628,21 +628,20 @@
         `;
       },
 
-      // Exact Fig 5 ($15,150 / $700) Sleek Rim Arc-Progress Badges (24px dark disc, crisp ~1.55px rim arc, centered glyph)
+      // v1.1 Enlarged Rim Arc-Progress Badges (29px dark disc, crisp 1.8px rim arc, dead-centered glyph)
       statBadge: (type, pct) => {
-        const r = 10.4;
+        const r = 10.2;
         const c = 2 * Math.PI * r;
         const norm = Math.max(0, Math.min(1, pct / 100));
         const dash = norm <= 0 ? 0 : Math.max(0.04, norm) * c;
         if (type === 'buckme') {
           return `
-            <svg class="w-[24px] h-[24px] shrink-0 gta-shadow" viewBox="0 0 24 24">
-              <circle cx="12" cy="12" r="11.3" fill="#101219" stroke="rgba(255,255,255,0.07)" stroke-width="0.6"/>
-              <circle cx="12" cy="12" r="${r}" fill="none" stroke="rgba(192, 132, 252, 0.10)" stroke-width="1.55"/>
-              <circle cx="12" cy="12" r="${r}" fill="none" stroke="#C084FC" stroke-width="1.55"
+            <svg class="w-[29px] h-[29px] shrink-0 gta-shadow" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="11.3" fill="#101219" stroke="rgba(255,255,255,0.08)" stroke-width="0.6"/>
+              <circle cx="12" cy="12" r="${r}" fill="none" stroke="rgba(192, 132, 252, 0.12)" stroke-width="1.65"/>
+              <circle cx="12" cy="12" r="${r}" fill="none" stroke="#C084FC" stroke-width="1.65"
                 stroke-dasharray="${dash.toFixed(2)} ${c.toFixed(2)}" stroke-linecap="round"
                 transform="rotate(-90 12 12)"/>
-              <!-- Crisp centered BuckMe lowercase 'b' with top-left wing serif -->
               <path d="M9.4 7.4h1.9v3.6c.7-.6 1.5-.8 2.4-.6 1.5.3 2.5 1.6 2.5 3.2s-1 2.9-2.6 3.2c-.9.2-1.7-.1-2.3-.7v.6H9.4V7.4z" fill="#C084FC"/>
               <path d="M7.9 7.6c.5-.2 1.2-.1 1.6.4v1.1H8.2c-.4 0-.7-.3-.7-.7 0-.4.2-.7.4-.8z" fill="#C084FC"/>
               <circle cx="12.7" cy="13.6" r="1.45" fill="#101219"/>
@@ -650,13 +649,12 @@
           `;
         }
         return `
-          <svg class="w-[24px] h-[24px] shrink-0 gta-shadow" viewBox="0 0 24 24">
-            <circle cx="12" cy="12" r="11.3" fill="#101219" stroke="rgba(255,255,255,0.07)" stroke-width="0.6"/>
-            <circle cx="12" cy="12" r="${r}" fill="none" stroke="rgba(74, 222, 128, 0.10)" stroke-width="1.55"/>
-            <circle cx="12" cy="12" r="${r}" fill="none" stroke="#4ADE80" stroke-width="1.55"
+          <svg class="w-[29px] h-[29px] shrink-0 gta-shadow" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="11.3" fill="#101219" stroke="rgba(255,255,255,0.08)" stroke-width="0.6"/>
+            <circle cx="12" cy="12" r="${r}" fill="none" stroke="rgba(74, 222, 128, 0.12)" stroke-width="1.65"/>
+            <circle cx="12" cy="12" r="${r}" fill="none" stroke="#4ADE80" stroke-width="1.65"
               stroke-dasharray="${dash.toFixed(2)} ${c.toFixed(2)}" stroke-linecap="round"
               transform="rotate(-90 12 12)"/>
-            <!-- Crisp centered mint-green wallet with top flap & dark right clasp -->
             <path d="M8.3 8.4h6.8c.4 0 .7.3.7.7v.6H8.3v-.6c0-.4.3-.7.7-.7z" fill="#6EE7B7" opacity="0.86"/>
             <path d="M7.8 10.1h7.9c.4 0 .7.3.7.7v4.3c0 .4-.3.7-.7.7H7.8c-.4 0-.7-.3-.7-.7v-4.3c0-.4.3-.7.7-.7z" fill="#6EE7B7"/>
             <path d="M13.5 12h3.0v1.9h-3.0a.95.95 0 010-1.9z" fill="#101219"/>
@@ -665,7 +663,7 @@
         `;
       },
 
-      // Exact Fig 4 & Fig 5 Circular SVG Arc-Progress Gauge Rings (21px, crisp solid silhouettes + unified 1.55px rim arc)
+      // v1.1 Enlarged 28px Circular SVG Arc-Progress Gauge Rings
       gaugeRing: (pct, color, iconType) => {
         const r = 10.2;
         const c = 2 * Math.PI * r;
@@ -689,10 +687,10 @@
           `
           : `<path d="M8.5 11.4L12 8.0l3.5 3.4M8.5 15.2L12 11.8l3.5 3.4" fill="none" stroke="#FFFFFF" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/>`;
         return `
-          <svg class="w-[21px] h-[21px]" viewBox="0 0 24 24" shape-rendering="geometricPrecision">
-            <circle cx="12" cy="12" r="11.3" fill="#101219" stroke="rgba(255,255,255,0.07)" stroke-width="0.6"/>
-            <circle cx="12" cy="12" r="${r}" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1.55"/>
-            <circle cx="12" cy="12" r="${r}" fill="none" stroke="${color}" stroke-width="1.55"
+          <svg class="w-[28px] h-[28px]" viewBox="0 0 24 24" shape-rendering="geometricPrecision">
+            <circle cx="12" cy="12" r="11.3" fill="#101219" stroke="rgba(255,255,255,0.08)" stroke-width="0.6"/>
+            <circle cx="12" cy="12" r="${r}" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1.6"/>
+            <circle cx="12" cy="12" r="${r}" fill="none" stroke="${color}" stroke-width="1.6"
               stroke-dasharray="${dash.toFixed(2)} ${c.toFixed(2)}" stroke-linecap="round"
               transform="rotate(-90 12 12)"/>
             ${innerIcon}
@@ -709,9 +707,12 @@
       const canvas = document.getElementById('viceMapCanvas');
       if (!canvas) return;
       const dpr = Math.max(2, window.devicePixelRatio || 2);
-      const W = 296;
-      const H = 122;
+      const W = 316;
+      const H = 138;
+      const sx = W / 296;
       const sy = H / 148;
+      const mx = x => x * sx;
+      const my = y => y * sy;
       if (canvas.width !== W * dpr || canvas.height !== H * dpr) {
         canvas.width = W * dpr;
         canvas.height = H * dpr;
@@ -743,8 +744,8 @@
 
       ctx.fillStyle = pal.waterDeep;
       ctx.beginPath();
-      ctx.moveTo(232, 0);
-      ctx.bezierCurveTo(246, 48 * sy, 238, 98 * sy, 254, H);
+      ctx.moveTo(mx(232), 0);
+      ctx.bezierCurveTo(mx(246), my(48), mx(238), my(98), mx(254), H);
       ctx.lineTo(W, H);
       ctx.lineTo(W, 0);
       ctx.closePath();
@@ -754,8 +755,8 @@
       ctx.fillStyle = pal.sand;
       ctx.beginPath();
       ctx.moveTo(0, 0);
-      ctx.lineTo(196, 0);
-      ctx.bezierCurveTo(192, 42 * sy, 189, 86 * sy, 187, H);
+      ctx.lineTo(mx(196), 0);
+      ctx.bezierCurveTo(mx(192), my(42), mx(189), my(86), mx(187), H);
       ctx.lineTo(0, H);
       ctx.closePath();
       ctx.fill();
@@ -764,8 +765,8 @@
       ctx.fillStyle = pal.land;
       ctx.beginPath();
       ctx.moveTo(0, 0);
-      ctx.lineTo(186, 0);
-      ctx.bezierCurveTo(182, 42 * sy, 180, 86 * sy, 178, H);
+      ctx.lineTo(mx(186), 0);
+      ctx.bezierCurveTo(mx(182), my(42), mx(180), my(86), mx(178), H);
       ctx.lineTo(0, H);
       ctx.closePath();
       ctx.fill();
@@ -773,23 +774,23 @@
       // Waterfront park + East Pier Marina
       ctx.fillStyle = pal.park;
       ctx.beginPath();
-      ctx.roundRect(148, 122 * sy, 26, 20 * sy, 3);
+      ctx.roundRect(mx(148), my(122), mx(26), my(20), 3.5);
       ctx.fill();
       ctx.fillStyle = pal.land;
       ctx.beginPath();
-      ctx.roundRect(194, 102 * sy, 44, 38 * sy, 3);
+      ctx.roundRect(mx(194), my(102), mx(44), my(38), 3.5);
       ctx.fill();
-      ctx.fillRect(236, 110 * sy, 18, 3.5);
-      ctx.fillRect(236, 120 * sy, 22, 3.5);
-      ctx.fillRect(236, 130 * sy, 15, 3.5);
+      ctx.fillRect(mx(236), my(110), mx(18), 4.2);
+      ctx.fillRect(mx(236), my(120), mx(22), 4.2);
+      ctx.fillRect(mx(236), my(130), mx(15), 4.2);
 
       // 4. City Building Footprints
       for (const [bx, by, bw, bh] of BUILDINGS) {
         ctx.fillStyle = pal.building;
         ctx.strokeStyle = pal.buildingEdge;
-        ctx.lineWidth = 0.7;
+        ctx.lineWidth = 0.85;
         ctx.beginPath();
-        ctx.roundRect(bx, by * sy, bw, bh * sy, 1.5);
+        ctx.roundRect(mx(bx), my(by), mx(bw), my(bh), 1.8);
         ctx.fill();
         ctx.stroke();
       }
@@ -801,65 +802,59 @@
         ctx.lineJoin = 'round';
         for (const pts of paths) {
           ctx.beginPath();
-          ctx.moveTo(pts[0][0], pts[0][1] * sy);
-          for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1] * sy);
+          ctx.moveTo(mx(pts[0][0]), my(pts[0][1]));
+          for (let i = 1; i < pts.length; i++) ctx.lineTo(mx(pts[i][0]), my(pts[i][1]));
           ctx.stroke();
         }
       };
 
-      // 5. Road Network Pass 1: Dark Casing
-      strokePaths(SIDE_STREETS, 4.2, pal.casing);
-      strokePaths(ARTERIAL_ROADS, 6.4, pal.casing);
-      strokePaths(HIGHWAY_CAUSEWAY, 8.6, pal.casing);
+      // 5. Road Network Pass 1: Dark Casing (+20% wrist-readable scale)
+      strokePaths(SIDE_STREETS, 4.9, pal.casing);
+      strokePaths(ARTERIAL_ROADS, 7.5, pal.casing);
+      strokePaths(HIGHWAY_CAUSEWAY, 10.0, pal.casing);
       ctx.strokeStyle = pal.casing;
-      ctx.lineWidth = 6.4;
+      ctx.lineWidth = 7.5;
       ctx.beginPath();
-      ctx.arc(104, 56 * sy, 10, 0, Math.PI * 2);
+      ctx.arc(mx(104), my(56), 11.5, 0, Math.PI * 2);
       ctx.stroke();
 
       // 6. Road Network Pass 2: Clean Road Fills + Sleek Dual-Lane Causeway (ZERO railroad-tie crossbars)
-      strokePaths(SIDE_STREETS, 2.3, pal.sideRoad);
-      strokePaths(ARTERIAL_ROADS, 4.3, pal.arterial);
-      strokePaths(HIGHWAY_CAUSEWAY, 6.6, pal.highwayCurb);
-      strokePaths(HIGHWAY_CAUSEWAY, 5.0, pal.highway);
+      strokePaths(SIDE_STREETS, 2.8, pal.sideRoad);
+      strokePaths(ARTERIAL_ROADS, 5.1, pal.arterial);
+      strokePaths(HIGHWAY_CAUSEWAY, 7.8, pal.highwayCurb);
+      strokePaths(HIGHWAY_CAUSEWAY, 6.0, pal.highway);
       ctx.strokeStyle = pal.arterial;
-      ctx.lineWidth = 4.3;
+      ctx.lineWidth = 5.1;
       ctx.beginPath();
-      ctx.arc(104, 56 * sy, 10, 0, Math.PI * 2);
+      ctx.arc(mx(104), my(56), 11.5, 0, Math.PI * 2);
       ctx.stroke();
       ctx.fillStyle = pal.park;
       ctx.beginPath();
-      ctx.arc(104, 56 * sy, 6.8, 0, Math.PI * 2);
+      ctx.arc(mx(104), my(56), 7.8, 0, Math.PI * 2);
       ctx.fill();
 
-      strokePaths(HIGHWAY_CAUSEWAY, 0.95, pal.highwayDivider);
+      strokePaths(HIGHWAY_CAUSEWAY, 1.15, pal.highwayDivider);
 
       // 7. Exact 4-State GTA 6 Wanted Map Overlay:
-      //    - idle / wanted === 0: NO overlay (clean street map only)
-      //    - blue_circles: BORDERLESS dual concentric cobalt-blue circles (search range)
-      //    - red_circles:
-      //        * inSight === true: BORDERLESS dual concentric Red <-> Blue alternating flash (红蓝双闪)
-      //        * inSight === false: BORDERLESS dual concentric solid crimson-red circles (纯红双圆)
-      //    - red_zone: Realistic Vice City street-grid polygon block w/ crisp dark-red border (#881318)
-      const px = 139, py = 116 * sy;
+      const px = mx(139), py = my(116);
       if (state.wanted >= 1 && state.wantedZone !== 'idle') {
         if (state.wantedZone === 'red_zone') {
           const polyPts = [[47, 32], [176, 32], [194, 39], [189, 86], [187, 134], [96, 134], [97, 116], [45, 114]];
           ctx.save();
           ctx.beginPath();
-          ctx.moveTo(polyPts[0][0], polyPts[0][1] * sy);
-          for (let i = 1; i < polyPts.length; i++) ctx.lineTo(polyPts[i][0], polyPts[i][1] * sy);
+          ctx.moveTo(mx(polyPts[0][0]), my(polyPts[0][1]));
+          for (let i = 1; i < polyPts.length; i++) ctx.lineTo(mx(polyPts[i][0]), my(polyPts[i][1]));
           ctx.closePath();
           ctx.fillStyle = 'rgba(205, 36, 44, 0.30)';
           ctx.fill();
           ctx.strokeStyle = '#881318';
-          ctx.lineWidth = 1.8;
+          ctx.lineWidth = 2.1;
           ctx.lineJoin = 'round';
           ctx.stroke();
           ctx.restore();
         } else {
-          const cx = 134, cy = 72 * sy;
-          const outerR = Math.min(115, 58 + state.wanted * 9);
+          const cx = mx(134), cy = my(72);
+          const outerR = Math.min(115 * sx, (58 + state.wanted * 9) * sx);
           const innerR = outerR * 0.56;
 
           let outerColor, innerColor;
@@ -914,26 +909,26 @@
       ctx.setLineDash([]);
       {
         const isCyan = effectiveRoute === 'cyan';
-        const fadeStartY = py - 2;
-        const fadeEndY = py - 20;
+        const fadeStartY = py - 3;
+        const fadeEndY = py - 24;
 
         // 1) Fade-in stem ONLY on the first segment leaving the player chevron
         const casingGrad = ctx.createLinearGradient(0, fadeStartY, 0, fadeEndY);
         casingGrad.addColorStop(0, 'rgba(0, 0, 0, 0)');
         casingGrad.addColorStop(1, 'rgba(0, 0, 0, 0.74)');
         ctx.strokeStyle = casingGrad;
-        ctx.lineWidth = 4.6;
+        ctx.lineWidth = 5.6;
         ctx.beginPath();
-        ctx.moveTo(routePts[0][0], routePts[0][1] * sy);
-        ctx.lineTo(routePts[1][0], routePts[1][1] * sy);
+        ctx.moveTo(mx(routePts[0][0]), my(routePts[0][1]));
+        ctx.lineTo(mx(routePts[1][0]), my(routePts[1][1]));
         ctx.stroke();
 
         // 2) Remaining path casing 100% solid
         ctx.strokeStyle = 'rgba(0, 0, 0, 0.74)';
-        ctx.lineWidth = 4.6;
+        ctx.lineWidth = 5.6;
         ctx.beginPath();
-        ctx.moveTo(routePts[1][0], routePts[1][1] * sy);
-        for (let i = 2; i < routePts.length; i++) ctx.lineTo(routePts[i][0], routePts[i][1] * sy);
+        ctx.moveTo(mx(routePts[1][0]), my(routePts[1][1]));
+        for (let i = 2; i < routePts.length; i++) ctx.lineTo(mx(routePts[i][0]), my(routePts[i][1]));
         ctx.stroke();
 
         // 3) Fade-in stem route color ONLY on first segment
@@ -941,44 +936,44 @@
         routeGrad.addColorStop(0, isCyan ? 'rgba(54, 242, 217, 0)' : 'rgba(255, 45, 149, 0)');
         routeGrad.addColorStop(1, isCyan ? 'rgba(54, 242, 217, 1)' : 'rgba(255, 45, 149, 1)');
         ctx.strokeStyle = routeGrad;
-        ctx.lineWidth = 2.6;
+        ctx.lineWidth = 3.2;
         ctx.beginPath();
-        ctx.moveTo(routePts[0][0], routePts[0][1] * sy);
-        ctx.lineTo(routePts[1][0], routePts[1][1] * sy);
+        ctx.moveTo(mx(routePts[0][0]), my(routePts[0][1]));
+        ctx.lineTo(mx(routePts[1][0]), my(routePts[1][1]));
         ctx.stroke();
 
         // 4) Remaining path 100% solid opaque color right into the destination marker
         ctx.strokeStyle = isCyan ? '#36F2D9' : '#FF2D95';
-        ctx.lineWidth = 2.6;
+        ctx.lineWidth = 3.2;
         ctx.beginPath();
-        ctx.moveTo(routePts[1][0], routePts[1][1] * sy);
-        for (let i = 2; i < routePts.length; i++) ctx.lineTo(routePts[i][0], routePts[i][1] * sy);
+        ctx.moveTo(mx(routePts[1][0]), my(routePts[1][1]));
+        for (let i = 2; i < routePts.length; i++) ctx.lineTo(mx(routePts[i][0]), my(routePts[i][1]));
         ctx.stroke();
       }
 
-      // 9. Destination Marker on Land Outside Wanted Zones (Day Pink -> "BD" badge; Night Cyan -> GTA 6 Gun Shop pin + 4-arc #36F2D9 reticle) + Orange Diamond
+      // 9. Destination Marker on Land Outside Wanted Zones (+25% enlarged for wrist legibility)
       const dest = routePts[routePts.length - 1];
-      const dx = dest[0], dy = dest[1] * sy;
+      const dx = mx(dest[0]), dy = my(dest[1]);
       if (effectiveRoute === 'cyan') {
         // 4-arc cyan target reticle (cardinal gaps) framing Gun Shop pin
         ctx.save();
         ctx.strokeStyle = '#36F2D9';
-        ctx.lineWidth = 1.5;
+        ctx.lineWidth = 1.9;
         ctx.lineCap = 'round';
-        const rr = 11.4;
-        const rcy = dy - 0.5;
+        const rr = 14.2;
+        const rcy = dy - 0.6;
         for (const [a0, a1] of [[0.32, 1.25], [1.89, 2.82], [3.46, 4.39], [5.03, 5.96]]) {
           ctx.beginPath();
           ctx.arc(dx, rcy, rr, a0, a1);
           ctx.stroke();
         }
         // GTA 6 Gun Shop ("威望军火") rounded-square pin w/ bottom pointer (#F3E1DC fill, #141820 border)
-        const px0 = dx - 6.0, px1 = dx + 6.0;
-        const py0 = dy - 6.4, py1 = dy + 3.6;
-        const pr = 2.2;
+        const px0 = dx - 7.5, px1 = dx + 7.5;
+        const py0 = dy - 8.0, py1 = dy + 4.5;
+        const pr = 2.7;
         ctx.fillStyle = '#F3E1DC';
         ctx.strokeStyle = '#141820';
-        ctx.lineWidth = 1.2;
+        ctx.lineWidth = 1.5;
         ctx.lineJoin = 'round';
         ctx.beginPath();
         ctx.moveTo(px0 + pr, py0);
@@ -986,9 +981,9 @@
         ctx.arcTo(px1, py0, px1, py0 + pr, pr);
         ctx.lineTo(px1, py1 - pr);
         ctx.arcTo(px1, py1, px1 - pr, py1, pr);
-        ctx.lineTo(dx + 2.4, py1);
-        ctx.lineTo(dx, dy + 7.0);
-        ctx.lineTo(dx - 2.4, py1);
+        ctx.lineTo(dx + 3.0, py1);
+        ctx.lineTo(dx, dy + 8.7);
+        ctx.lineTo(dx - 3.0, py1);
         ctx.lineTo(px0 + pr, py1);
         ctx.arcTo(px0, py1, px0, py1 - pr, pr);
         ctx.lineTo(px0, py0 + pr);
@@ -1000,69 +995,69 @@
         // Crisp black pistol silhouette pointing right
         ctx.fillStyle = '#141820';
         ctx.beginPath();
-        ctx.moveTo(dx - 3.5, dy - 3.3);
-        ctx.lineTo(dx + 3.8, dy - 3.3);
-        ctx.lineTo(dx + 3.8, dy - 1.3);
-        ctx.lineTo(dx - 0.1, dy - 1.3);
-        ctx.lineTo(dx - 0.9, dy + 1.9);
-        ctx.lineTo(dx - 3.2, dy + 1.9);
-        ctx.lineTo(dx - 2.0, dy - 1.3);
-        ctx.lineTo(dx - 3.5, dy - 1.3);
+        ctx.moveTo(dx - 4.4, dy - 4.1);
+        ctx.lineTo(dx + 4.7, dy - 4.1);
+        ctx.lineTo(dx + 4.7, dy - 1.6);
+        ctx.lineTo(dx - 0.1, dy - 1.6);
+        ctx.lineTo(dx - 1.1, dy + 2.4);
+        ctx.lineTo(dx - 4.0, dy + 2.4);
+        ctx.lineTo(dx - 2.5, dy - 1.6);
+        ctx.lineTo(dx - 4.4, dy - 1.6);
         ctx.closePath();
         ctx.fill();
         // Trigger guard detail
         ctx.strokeStyle = '#141820';
-        ctx.lineWidth = 0.85;
+        ctx.lineWidth = 1.05;
         ctx.beginPath();
-        ctx.moveTo(dx - 1.0, dy - 1.3);
-        ctx.lineTo(dx - 0.4, dy);
-        ctx.lineTo(dx + 0.8, dy);
-        ctx.lineTo(dx + 1.1, dy - 1.3);
+        ctx.moveTo(dx - 1.2, dy - 1.6);
+        ctx.lineTo(dx - 0.5, dy);
+        ctx.lineTo(dx + 1.0, dy);
+        ctx.lineTo(dx + 1.4, dy - 1.6);
         ctx.stroke();
         ctx.restore();
       } else {
         ctx.fillStyle = '#E85A9C';
         ctx.strokeStyle = '#0D0F14';
-        ctx.lineWidth = 1.6;
+        ctx.lineWidth = 1.9;
         ctx.beginPath();
-        ctx.arc(dx, dy, 7.2, 0, Math.PI * 2);
+        ctx.arc(dx, dy, 9.0, 0, Math.PI * 2);
         ctx.fill();
         ctx.stroke();
         ctx.fillStyle = '#0B0D12';
-        ctx.font = 'bold 6.8px Segoe UI, sans-serif';
+        ctx.font = 'bold 8.5px Segoe UI, sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillText('BD', dx, dy + 0.4);
+        ctx.fillText('BD', dx, dy + 0.5);
       }
 
-      const ox = 66, oy = 86 * sy;
+      const ox = mx(66), oy = my(86);
       ctx.fillStyle = '#FF8A2B';
       ctx.strokeStyle = '#0B0D12';
-      ctx.lineWidth = 1.3;
+      ctx.lineWidth = 1.5;
       ctx.beginPath();
-      ctx.moveTo(ox, oy - 5);
-      ctx.lineTo(ox + 5, oy);
-      ctx.lineTo(ox, oy + 5);
-      ctx.lineTo(ox - 5, oy);
+      ctx.moveTo(ox, oy - 6.4);
+      ctx.lineTo(ox + 6.4, oy);
+      ctx.lineTo(ox, oy + 6.4);
+      ctx.lineTo(ox - 6.4, oy);
       ctx.closePath();
       ctx.fill();
       ctx.stroke();
 
-      // 10. Player Navigation Chevron inside dark circle (1:1 aspect ratio)
+      // 10. Player Navigation Chevron inside dark circle (+25% wrist-readable scale, 1:1 circular)
       ctx.fillStyle = 'rgba(12, 14, 20, 0.92)';
       ctx.strokeStyle = '#FFFFFF';
-      ctx.lineWidth = 1.5;
+      ctx.lineWidth = 1.8;
       ctx.beginPath();
-      ctx.arc(px, py, 7, 0, Math.PI * 2);
+      ctx.arc(px, py, 8.8, 0, Math.PI * 2);
       ctx.fill();
       ctx.stroke();
 
       ctx.fillStyle = '#FFFFFF';
       ctx.beginPath();
-      ctx.moveTo(px, py - 4.3);
-      ctx.lineTo(px + 3.5, py + 3.5);
-      ctx.lineTo(px, py + 1.6);
-      ctx.lineTo(px - 3.5, py + 3.5);
+      ctx.moveTo(px, py - 5.4);
+      ctx.lineTo(px + 4.4, py + 4.4);
+      ctx.lineTo(px, py + 2.0);
+      ctx.lineTo(px - 4.4, py + 4.4);
       ctx.closePath();
       ctx.fill();
 
@@ -1117,24 +1112,24 @@
         ? 'background:rgba(36,30,52,0.52); border:1px solid rgba(148,163,184,0.16);'
         : '';
       return `
-        <div class="space-y-[5px]">
-          <div class="flex items-center gap-[4px]">
+        <div class="space-y-[6px]">
+          <div class="flex items-center gap-[5px]">
             ${SVG.vitalBadge('heart', lowHp)}
-            <div class="gta-vital-trough w-[118px] h-[10px] ${hpTroughCls}">
+            <div class="gta-vital-trough w-[128px] h-[12px] ${hpTroughCls}">
               <div class="vital-trail absolute top-0 bottom-0 left-0 bg-white/80" style="width:${state.trailBattery}%"></div>
               <div id="hpFillBar" class="vital-fill relative h-full bg-[#F486B6]" style="width:${state.battery}%"></div>
-              <div class="absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-[1.5px] ${hpTickCls} z-10"></div>
+              <div class="absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-[1.8px] ${hpTickCls} z-10"></div>
             </div>
           </div>
-          <div class="flex items-center gap-[4px]">
+          <div class="flex items-center gap-[5px]">
             ${SVG.vitalBadge('bolt', lowStam)}
-            <div class="gta-vital-trough w-[128px] h-[10px]" style="${stamStyle}">
+            <div class="gta-vital-trough w-[138px] h-[12px]" style="${stamStyle}">
               <div id="stamFillBar" class="vital-fill h-full bg-[#67E8D5]" style="width:${state.stepsPct}%"></div>
             </div>
           </div>
-          <div class="flex items-center gap-[4px]">
+          <div class="flex items-center gap-[5px]">
             ${SVG.vitalBadge('eye', zeroFocus)}
-            <div class="gta-vital-trough w-[118px] h-[10px]" style="${focusStyle}">
+            <div class="gta-vital-trough w-[128px] h-[12px]" style="${focusStyle}">
               <div id="focusFillBar" class="vital-fill h-full bg-[#9D84F6]" style="width:${state.focusPct}%"></div>
             </div>
           </div>
@@ -1167,7 +1162,7 @@
       const el = document.getElementById('bandScreen');
       const { hh, mm, ss, dateStr } = getTimeParts();
       const timeStr = `${hh}:${mm}`;
-      const stepsNum = Math.round(state.stepsPct * 95);
+      const stepsNum = Math.round(state.stepsPct * 500);
 
       const gridHtml = state.showGrid
         ? `
@@ -1223,20 +1218,20 @@
         : '';
 
       el.innerHTML = `
-        <div class="w-full h-full relative ${state.backdrop === 'oled' ? 'bg-black' : 'bg-[#07090F]'} px-5 py-5 flex flex-col justify-between">
+        <div class="w-full h-full relative ${state.backdrop === 'oled' ? 'bg-black' : 'bg-[#07090F]'} px-[10px] pt-[16px] pb-[10px] flex flex-col justify-between">
           ${state.backdrop === 'scene' ? SVG.sceneBackdrop() : ''}
           ${lowHpVignetteHtml}
           ${dmgHtml}
           ${gridHtml}
 
-          <!-- TOP ROW: Exact Fig 4 Vitals Left + Exact Fig 1 6 Stars & Right-Aligned Heat Badges Under Stars 4-6 -->
-          <div class="relative z-10 flex items-start justify-between transition-opacity duration-300 ${hudVis}">
+          <!-- TOP ROW: Enlarged Wrist-Readable Vitals Left + 20px Wanted Stars & 22px Heat Badges Right (14px side inset clears R=28px bezel) -->
+          <div class="relative z-10 px-[4px] flex items-start justify-between transition-opacity duration-300 ${hudVis}">
             <div class="${eLeft}">
               ${renderVitalsExact()}
             </div>
-            <div id="tapWantedArea" class="${eDown} tap-zone flex flex-col items-end pt-0.5" title="点击进入手动模式并按序循环：双蓝圈 → 红蓝双闪 → 纯红双圆 → 红块 → 无星 → 回归自动">
+            <div id="tapWantedArea" class="${eDown} tap-zone flex flex-col items-end pt-[1px]" title="点击进入手动模式并按序循环：双蓝圈 → 红蓝双闪 → 纯红双圆 → 红块 → 无星 → 回归自动">
               <div class="flex items-center gap-[2px]">${stars}</div>
-              <div class="flex items-center gap-[3px] mt-1.5 pr-[1px]">
+              <div class="flex items-center gap-[4px] mt-1.5 pr-[1px]">
                 ${SVG.heatBadge('hanger', heatActive && state.heat.hanger)}
                 ${SVG.heatBadge('witness', heatActive && state.heat.witness)}
                 ${SVG.heatBadge('car', heatActive && state.heat.car)}
@@ -1244,75 +1239,80 @@
             </div>
           </div>
 
-          <!-- MIDDLE: 60px Heavy Geometric Condensed Clock + Flush-Right Telemetry (optically centered between Top HUD & Bottom Module) -->
-          <div id="middleHeroBand" class="${eDown} relative z-10 flex items-center justify-between pt-[6px]">
+          <!-- MIDDLE: 79px (x1.2) Heavy Geometric Condensed Clock + 26px (x2) Date + Flush-Right Telemetry (same left margin & center) -->
+          <div id="middleHeroBand" class="${eDown} relative z-10 px-[2px] flex items-center justify-between pt-[2px]">
             <div id="tapClock" class="tap-zone" title="点击播放 D-pad ↓ 上下收放入场动画">
-              <div class="flex items-baseline gap-1.5">
-                <span id="clockHHMM" class="gta-heavy text-[60px] leading-[0.88] text-white">${timeStr}</span>
-                <span id="clockSS" class="gta-heavy text-[16px] text-white/70">${ss}</span>
+              <div class="inline-flex flex-col items-stretch">
+                <span id="clockHHMM" class="gta-heavy text-[79px] leading-[0.86] tracking-[-0.052em] text-white" style="-webkit-text-stroke: 1.35px #FFFFFF; paint-order: stroke fill;">${timeStr}</span>
+                <div class="relative w-full h-[11px] flex items-center -mt-[4px]">
+                  <div class="w-full h-[5px] bg-[#3A404D] border border-[#0B0D12] overflow-hidden">
+                    <div id="clockSecBar" class="h-full bg-[#F486B6] transition-[width] duration-300 ease-linear" style="width:${((Number(ss) / 59) * 100).toFixed(2)}%;"></div>
+                  </div>
+                  <div id="clockSecThumb" class="absolute top-0 w-[5px] h-[11px] bg-[#F486B6] border-[1.5px] border-[#050608] -translate-x-1/2 transition-[left] duration-300 ease-linear pointer-events-none" style="left:calc(2.5px + (100% - 5px) * ${(Number(ss) / 59).toFixed(4)});"></div>
+                </div>
               </div>
-              <div class="text-[10.5px] tracking-[0.18em] text-white/65 font-semibold mt-1.5 gta-text-shadow">${dateStr}</div>
+              <div id="clockDate" class="gta-heavy text-[26px] leading-[0.95] tracking-[0.02em] text-white/75 mt-[6px] gta-text-shadow">${dateStr}</div>
             </div>
 
-            <div id="rightTelemetryBlock" class="flex flex-col items-end gap-[3px]">
-              <div class="h-[24px] flex items-center justify-end gap-[5px]">
-                <span class="gta-cash text-[23px] leading-[0.82] text-white inline-block">${stepsNum.toLocaleString()}</span>
+            <div id="rightTelemetryBlock" class="flex flex-col items-end gap-[5px]">
+              <div class="h-[29px] flex items-center justify-end gap-[5px]">
+                <span class="gta-cash text-[25px] leading-[0.84] text-white inline-block">${stepsNum.toLocaleString()}</span>
                 ${SVG.statBadge('buckme', state.stepsPct)}
               </div>
-              <div class="h-[24px] flex items-center justify-end gap-[5px]">
-                <span id="walletHrVal" class="gta-cash text-[23px] leading-[0.82] text-white inline-block">${Math.round(state.displayHr)}</span>
+              <div class="h-[29px] flex items-center justify-end gap-[5px]">
+                <span id="walletHrVal" class="gta-cash text-[25px] leading-[0.84] text-white inline-block">${Math.round(state.displayHr)}</span>
                 ${SVG.statBadge('wallet', state.battery)}
               </div>
             </div>
           </div>
 
-          <!-- BOTTOM: Exact Fig 4 Full Info Header Card + 3px Gap + Matte Charcoal Vice City Minimap -->
-          <div class="${eUp} relative z-10 space-y-[3px] transition-opacity duration-300 ${hudVis}">
+          <!-- BOTTOM: Enlarged Info Header Card (316px wide, 28px gauges, boosted VI) + 4px Gap + Concentric R=18px Minimap (316x138) -->
+          <div class="${eUp} relative z-10 space-y-[4px] transition-opacity duration-300 ${hudVis}">
             <!-- Full Header Card (tappable to cycle district) with GTA 6 "VI" gray-white silhouette watermark -->
             <div id="tapHeaderCard" class="gta-header-card tap-zone w-full" title="点击切换 Leonida 街区地标与气温">
-              <svg class="absolute left-1/2 top-[30%] -translate-x-1/2 -translate-y-1/2 w-[66px] h-[36px] pointer-events-none opacity-[0.13]" viewBox="0 0 80 44" shape-rendering="geometricPrecision">
+              <svg class="absolute left-1/2 top-[30%] -translate-x-1/2 -translate-y-1/2 w-[82px] h-[45px] pointer-events-none opacity-[0.17]" viewBox="0 0 80 44" shape-rendering="geometricPrecision">
                 <path d="M8 4h12l10 23L40 4h12L35 40H25L8 4z" fill="#E2E8F0"/>
                 <path d="M55 4h15v6h-3v24h3v6H55v-6h3V10h-3V4z" fill="#E2E8F0"/>
               </svg>
-              <div class="relative z-10 py-1.5 px-3 text-center leading-tight">
-                <div class="text-[11px] font-medium text-white/75 tracking-wide">${dist.line1}</div>
-                <div class="text-[13.5px] font-bold text-white tracking-wide mt-0.5">${dist.line2}</div>
+              <div class="relative z-10 py-2 px-3 text-center leading-tight">
+                <div class="text-[13px] font-medium text-white/80 tracking-wide">${dist.line1}</div>
+                <div class="text-[16.5px] font-bold text-white tracking-wide mt-0.5">${dist.line2}</div>
               </div>
-              <div class="relative z-10 bg-black/55 border-t border-white/[0.07] py-1 flex items-center justify-center gap-2">
+              <div class="relative z-10 bg-[#30353F]/95 border-t border-white/[0.12] py-1 flex items-center justify-center gap-2.5">
                 ${SVG.gaugeRing(state.battery, '#34D399', 'engine')}
                 ${SVG.gaugeRing(state.stepsPct, '#34D399', 'fuel')}
                 ${SVG.gaugeRing(state.focusPct, '#38BDF8', 'boost')}
               </div>
             </div>
 
-            <!-- Rounded-Rect Matte Charcoal Vice City Minimap (12px N straddles TOP border centered) -->
+            <!-- Rounded-Rect Matte Charcoal Vice City Minimap (R=18px concentric w/ R=28px bezel, 18px N straddles TOP border) -->
             <div id="tapMinimap" class="gta-minimap-wrap tap-zone" title="点击切换昼夜导航路线：白天粉红 (BD) ↔ 夜晚青色 (枪店)">
               <div class="gta-minimap">
                 <canvas id="viceMapCanvas" class="w-full h-full block"></canvas>
 
-                <!-- Top-left crisp weather icon (~65% diameter inside 19px dark circle; sun by day, crescent moon by night) -->
-                <div id="minimapWeatherBadge" class="absolute left-2 top-2 w-[19px] h-[19px] rounded-full bg-[#10141C]/85 border border-white/25 flex items-center justify-center">
+                <!-- Top-left crisp weather icon (24px dark circle; sun by day, crescent moon by night) -->
+                <div id="minimapWeatherBadge" class="absolute left-[9px] top-[9px] w-[24px] h-[24px] rounded-full bg-[#10141C]/85 border border-white/25 flex items-center justify-center">
                   ${(() => {
                     const isDay = resolveEffectiveRouteMode() === 'pink';
                     return isDay
-                      ? `<svg class="w-[12.5px] h-[12.5px]" viewBox="0 0 24 24" shape-rendering="geometricPrecision">
+                      ? `<svg class="w-[15.5px] h-[15.5px]" viewBox="0 0 24 24" shape-rendering="geometricPrecision">
                           <circle cx="12" cy="12" r="4.5" fill="#FDE047"/>
                           <path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.9 1.9M16.8 16.8l1.9 1.9M18.7 5.3l-1.9 1.9M7.2 16.8l-1.9 1.9" stroke="#FDE047" stroke-width="2.1" stroke-linecap="round"/>
                         </svg>`
-                      : `<svg class="w-[12.5px] h-[12.5px]" viewBox="0 0 24 24" shape-rendering="geometricPrecision">
+                      : `<svg class="w-[15.5px] h-[15.5px]" viewBox="0 0 24 24" shape-rendering="geometricPrecision">
                           <path d="M19.5 14.8A7.5 7.5 0 019.2 4.5a7.8 7.8 0 1010.3 10.3z" fill="#E2E8F0"/>
                         </svg>`;
                   })()}
                 </div>
 
-                <!-- Top-right subtle 11px regular/medium clock inside map (exact Fig 4 "20:49") -->
-                <div id="mapOverlayMeta" class="absolute right-2.5 top-1.5 text-[11px] font-normal text-white/95 tnum gta-text-shadow">
+                <!-- Top-right 13.5px clock inside map -->
+                <div id="mapOverlayMeta" class="absolute right-2.5 top-[7px] text-[13.5px] font-normal text-white/95 tnum gta-text-shadow">
                   ${timeStr}
                 </div>
               </div>
 
-              <!-- Small 12px black-circle "N" straddling TOP border centered -->
-              <div class="absolute left-1/2 -translate-x-1/2 top-[-6px] w-[12px] h-[12px] rounded-full bg-black border border-white/45 flex items-center justify-center text-[7px] font-bold text-white z-20">N</div>
+              <!-- 18px black-circle "N" straddling TOP border centered -->
+              <div class="absolute left-1/2 -translate-x-1/2 top-[-9px] w-[18px] h-[18px] rounded-full bg-black border border-white/50 flex items-center justify-center text-[10px] font-bold text-white z-20">N</div>
             </div>
           </div>
         </div>
@@ -1709,7 +1709,7 @@
           ? (wEval.isSolidStars ? '双蓝圈搜索 · 白星实心' : '双蓝圈搜索 · 白星空心')
           : (wEval.isSolidStars ? '红色巡逻块 · 红星实心' : '红色巡逻块 · 红星空心');
       document.getElementById('batVal').textContent = `${state.battery}%`;
-      document.getElementById('stepVal').textContent = `${state.stepsPct}%`;
+      document.getElementById('stepVal').textContent = `${state.stepsPct}% (${Math.round(state.stepsPct * 500).toLocaleString()}步)`;
       document.getElementById('focusVal').textContent = `${state.focusPct}%`;
     }
 
@@ -1896,10 +1896,13 @@
       if (state.aod) return;
       const { hh, mm, ss } = getTimeParts();
       const hm = document.getElementById('clockHHMM');
-      const sEl = document.getElementById('clockSS');
+      const sb = document.getElementById('clockSecBar');
+      const st = document.getElementById('clockSecThumb');
       const mmEl = document.getElementById('mapOverlayMeta');
       if (hm) hm.textContent = `${hh}:${mm}`;
-      if (sEl) sEl.textContent = ss;
+      const secFrac = Number(ss) / 59;
+      if (sb) sb.style.width = `${(secFrac * 100).toFixed(2)}%`;
+      if (st) st.style.left = `calc(2.5px + (100% - 5px) * ${secFrac.toFixed(4)})`;
       if (mmEl) mmEl.textContent = `${hh}:${mm}`;
     }, 1000);
 

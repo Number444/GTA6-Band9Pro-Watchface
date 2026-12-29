@@ -1,8 +1,8 @@
 {
   "meta": {
-    "name": "GTA6_Draft",
-    "title": "GTA6_ViceHUD",
-    "face_id": "1461256429",
+    "name": "GTA6_ViceCity_Band9Pro_v1.2",
+    "title": "GTA6 Vice City",
+    "face_id": "168420269",
     "region_line1": "LEONIDA · VICE BEACH",
     "region_line2": "OCEAN DRIVE · 28°C"
   },
@@ -46,76 +46,76 @@
     "blip_diamond": "#FF8A2B"
   },
   "layout": {
-    "margin_x": 20,
-    "content_w": 296,
+    "margin_x": 10,
+    "content_w": 316,
     "vitals": {
-      "x": 20,
-      "y": 22,
-      "badge_d": 16,
-      "gap_x": 4,
-      "bar_h": 10,
-      "row_gap": 5,
-      "health_w": 118,
-      "stamina_w": 128,
-      "focus_w": 118,
-      "step_pct": 5
+      "x": 14,
+      "y": 16,
+      "badge_d": 21,
+      "gap_x": 5,
+      "bar_h": 12,
+      "row_gap": 6,
+      "health_w": 128,
+      "stamina_w": 138,
+      "focus_w": 128,
+      "step_pct": 10
     },
     "wanted": {
-      "right_x": 316,
-      "y": 24,
-      "star_size": 14,
+      "right_x": 322,
+      "y": 17,
+      "star_size": 20,
       "star_gap": 2,
-      "heat_y": 44,
-      "heat_d": 16,
-      "heat_gap": 3,
+      "heat_y": 43,
+      "heat_d": 22,
+      "heat_gap": 4,
       "hr_thresholds": [0, 95, 107, 120, 135, 150, 166]
     },
     "clock": {
-      "x": 20,
-      "y": 128,
-      "digit_w": 28,
-      "digit_h": 54,
-      "colon_w": 12,
-      "sec_w": 10,
-      "sec_h": 18,
-      "date_y": 189
+      "x": 12,
+      "y": 108,
+      "digit_w": 37,
+      "digit_h": 79,
+      "colon_w": 13,
+      "sec_w": 11,
+      "sec_h": 24,
+      "date_y": 192
     },
     "telemetry": {
-      "right_x": 316,
-      "row1_y": 140,
-      "row2_y": 167,
-      "digit_w": 14,
-      "digit_h": 24,
-      "badge_d": 24,
+      "right_x": 324,
+      "row1_y": 132,
+      "row2_y": 168,
+      "digit_w": 15,
+      "digit_h": 30,
+      "badge_d": 29,
       "gap_x": 5,
       "gauge_step_pct": 10
     },
     "header_card": {
-      "x": 20,
-      "y": 256,
-      "w": 296,
-      "h": 76,
-      "band_h": 30,
-      "gauge_d": 21,
-      "gauge_gap": 8
+      "x": 10,
+      "y": 240,
+      "w": 316,
+      "h": 88,
+      "band_h": 36,
+      "gauge_d": 28,
+      "gauge_gap": 10
     },
     "minimap": {
-      "x": 20,
-      "y": 335,
-      "w": 296,
-      "h": 122,
-      "radius": 10,
-      "n_d": 12,
-      "clock_digit_w": 7,
-      "clock_digit_h": 12,
-      "weather_d": 17
+      "x": 10,
+      "y": 332,
+      "w": 316,
+      "h": 138,
+      "radius": 18,
+      "n_d": 18,
+      "clock_digit_w": 8,
+      "clock_digit_h": 14,
+      "weather_d": 24
     },
     "aod": {
-      "digit_w": 36,
-      "digit_h": 68,
-      "hour_y": 118,
+      "digit_w": 40,
+      "digit_h": 74,
+      "hour_y": 112,
       "bar_y": 204,
-      "min_y": 222
+      "min_y": 224
     }
   },
   "sources": {
