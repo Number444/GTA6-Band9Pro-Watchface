@@ -1,0 +1,21 @@
+# Build outputs & binary packages
+build/
+smoke/
+*.bin
+*.info
+*_compile.log
+
+# Offline EasyFace / Magick toolchain & temp files
+toolchain/
+
+# Python caches
+__pycache__/
+*.py[cod]
+*.pyo
+
+# OS / editor / temporary files
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak
+*.log
