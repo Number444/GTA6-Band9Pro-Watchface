@@ -55,7 +55,7 @@
       "gap_x": 5,
       "bar_h": 12,
       "row_gap": 6,
-      "health_w": 128,
+      "health_w": 124,
       "stamina_w": 138,
       "focus_w": 128,
       "step_pct": 10
@@ -72,19 +72,19 @@
     },
     "clock": {
       "x": 12,
-      "y": 108,
-      "digit_w": 37,
-      "digit_h": 79,
+      "y": 109,
+      "digit_w": 41,
+      "digit_h": 74,
       "colon_w": 13,
       "sec_w": 11,
       "sec_h": 24,
-      "date_y": 192
+      "date_y": 201
     },
     "telemetry": {
       "right_x": 324,
-      "row1_y": 132,
-      "row2_y": 168,
-      "digit_w": 15,
+      "row1_y": 140,
+      "row2_y": 175,
+      "digit_w": 16,
       "digit_h": 30,
       "badge_d": 29,
       "gap_x": 5,
