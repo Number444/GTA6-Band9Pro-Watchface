@@ -491,11 +491,22 @@
       [[0, 32], [96, 32], [176, 32], [228, 46], [296, 56]]
     ];
 
+    function roundaboutArcMap(degStart, degEnd, steps) {
+      const sx = 316 / 296, sy = 138 / 148;
+      const rcx = 104 * sx, rcy = 56 * sy, rPx = 11.5;
+      const pts = [];
+      for (let i = 0; i <= steps; i++) {
+        const ang = ((degStart + (degEnd - degStart) * (i / steps)) * Math.PI) / 180;
+        pts.push([(rcx + rPx * Math.cos(ang)) / sx, (rcy + rPx * Math.sin(ang)) / sy]);
+      }
+      return pts;
+    }
+
     const GPS_ROUTE_PINK = [
-      [139, 116], [139, 62], [114, 62], [104, 46], [97, 32], [47, 32], [46, 62], [20, 62]
+      [139, 116], [139, 58.5], ...roundaboutArcMap(13.1, -127.9, 16), [97.5, 32], [47, 32], [46, 62], [20, 62]
     ];
     const GPS_ROUTE_CYAN = [
-      [139, 116], [139, 62], [97, 62], [96, 116], [20, 116]
+      [139, 116], [139, 58.5], ...roundaboutArcMap(13.1, -230.2, 26), [96.4, 116], [20, 116]
     ];
 
     const SVG = {

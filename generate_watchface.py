@@ -2,7 +2,7 @@
 """
 Parameter-driven asset & .fprj generator for the GTA 6 Xiaomi Smart Band 9 Pro (336x480) watchface.
 Reads layout, colors, and data bindings from theme.json, generates 4x supersampled PNG sprites
-into build/src/images/ and build/src/AOD/images/, emits .fprj XMLs, compiles build/output/GTA6_ViceCity_Band9Pro_v1.2.bin
+into build/src/images/ and build/src/AOD/images/, emits .fprj XMLs, compiles build/output/GTA6_ViceCity_Band9Pro_v1.2.1.bin
 via build_watchface.py, exports build/release/, and renders build/output/release_composite_check.png for visual inspection.
 """
 from __future__ import annotations
@@ -501,9 +501,19 @@ def make_minimap_assets(out_dir: Path, cfg: dict) -> tuple[str, list[tuple[int, 
     im.resize((w, h), Image.Resampling.LANCZOS).quantize(colors=128, method=Image.Quantize.FASTOCTREE, dither=Image.Dither.NONE).convert("RGBA").save(out_dir / base_name)
 
     # 1b. Day/Night Static Solid GPS Routes (+25% thicker route strokes & enlarged GunShop/BD badges)
+    # Roundabout center is (104*sx, 56*sy) with road centerline radius 11.5px; sample true circular arcs
+    # so neither day nor night GPS routes cut through the inner green island.
+    def roundabout_arc_map(deg_start: float, deg_end: float, steps: int) -> list[tuple[float, float]]:
+        rcx, rcy, r_px = 104.0 * sx, 56.0 * sy, 11.5
+        pts = []
+        for i in range(steps + 1):
+            ang = math.radians(deg_start + (deg_end - deg_start) * (i / steps))
+            pts.append(((rcx + r_px * math.cos(ang)) / sx, (rcy + r_px * math.sin(ang)) / sy))
+        return pts
+
     route_entries = []
-    gps_pink = [(139, 106), (139, 62), (114, 62), (104, 46), (97, 32), (47, 32), (46, 62), (20, 62)]
-    gps_cyan = [(139, 106), (139, 62), (97, 62), (96, 116), (20, 116)]
+    gps_pink = [(139, 106), (139, 58.5)] + roundabout_arc_map(13.1, -127.9, 16) + [(97.5, 32), (47, 32), (46, 62), (20, 62)]
+    gps_cyan = [(139, 106), (139, 58.5)] + roundabout_arc_map(13.1, -230.2, 26) + [(96.4, 116), (20, 116)]
     for key_hr, r_name, is_cyan in ((0, "night_cyan", True), (6, "day_pink", False), (19, "night_cyan", True)):
         fname = f"minimap_route_{r_name}.png"
         if key_hr in (0, 6) or not (out_dir / fname).exists():
@@ -695,10 +705,19 @@ def build_project(cfg: dict) -> tuple[Path, Path, Path]:
     Image.new("RGBA", (dev["width"], dev["height"]), hex_rgba(pal["bg"])).save(imgs / "bg.png")
     Image.new("RGBA", (dev["width"], dev["height"]), (0, 0, 0, 255)).save(aod_imgs / "bg_aod.png")
 
-    # Vitals, Wanted stars, Heat badges
+    # Vitals, Wanted stars, Heat badges + HR-gated cover so 0* (HR < 95) never lights red heat badges
     vitals = make_vitals_sprites(imgs, cfg)
     stars = make_wanted_stars_sprites(imgs, cfg)
     heats = make_heat_badges(imgs, cfg)
+    wc_init = lay["wanted"]
+    gate_w = 3 * wc_init["heat_d"] + 2 * wc_init["heat_gap"]
+    gate_h = wc_init["heat_d"]
+    gate_off = Image.new("RGBA", (gate_w, gate_h), (0, 0, 0, 255))
+    for idx_g, kind_g in enumerate(("hanger", "witness", "car")):
+        gate_off.alpha_composite(Image.open(imgs / f"heat_{kind_g}_0.png"), (idx_g * (wc_init["heat_d"] + wc_init["heat_gap"]), 0))
+    gate_off.save(imgs / "heat_gate_off.png")
+    Image.new("RGBA", (gate_w, gate_h), (0, 0, 0, 0)).save(imgs / "heat_gate_on.png")
+    heat_gate_entries = [(0, "heat_gate_off.png"), (wc_init["hr_thresholds"][1], "heat_gate_on.png")]
 
     # Clock digits + date + mini map clock digits + right telemetry digits
     clk_fonts = ["bahnschrift.ttf", "segoeuib.ttf", "arialbd.ttf"]
@@ -920,6 +939,7 @@ def build_project(cfg: dict) -> tuple[Path, Path, Path]:
         f'<Widget Shape="31" Name="heat_hanger" BitmapList="{fmt_imagelist(heats["hanger"])}" X="{wc["right_x"] - 3 * wc["heat_d"] - 2 * wc["heat_gap"]}" Y="{wc["heat_y"]}" Width="{wc["heat_d"]}" Height="{wc["heat_d"]}" Alpha="255" Alignment="0" DefaultIndex="0" Index_Src="{src["sleep_dnd"]}" Spacing="0" Blanking="0" Visible_Src="0" />',
         f'<Widget Shape="31" Name="heat_witness" BitmapList="{fmt_imagelist(heats["witness"])}" X="{wc["right_x"] - 2 * wc["heat_d"] - wc["heat_gap"]}" Y="{wc["heat_y"]}" Width="{wc["heat_d"]}" Height="{wc["heat_d"]}" Alpha="255" Alignment="0" DefaultIndex="1" Index_Src="{src["bluetooth"]}" Spacing="0" Blanking="0" Visible_Src="0" />',
         f'<Widget Shape="31" Name="heat_car" BitmapList="{fmt_imagelist(heats["car"])}" X="{wc["right_x"] - wc["heat_d"]}" Y="{wc["heat_y"]}" Width="{wc["heat_d"]}" Height="{wc["heat_d"]}" Alpha="255" Alignment="0" DefaultIndex="0" Index_Src="{src["battery_charge"]}" Spacing="0" Blanking="0" Visible_Src="0" />',
+        f'<Widget Shape="31" Name="heat_wanted_gate" BitmapList="{fmt_imagelist(heat_gate_entries)}" X="{wc["right_x"] - gate_w}" Y="{wc["heat_y"]}" Width="{gate_w}" Height="{gate_h}" Alpha="255" Alignment="0" DefaultIndex="0" Index_Src="{src["heart_rate"]}" Spacing="0" Blanking="0" Visible_Src="0" />',
         # Clock + Seconds + Date
         f'<Widget Shape="32" Name="clk_hour" BitmapList="{clk_str}" X="{cc["x"]}" Y="{cc["y"]}" Width="{2 * cc["digit_w"]}" Height="{cc["digit_h"]}" Alpha="255" Visible_Src="0" Digits="2" Alignment="0" Value_Src="{src["hour"]}" Spacing="0" Blanking="0" />',
         f'<Widget Shape="30" Name="clk_colon" Bitmap="clk_colon.png" X="{cc["x"] + 2 * cc["digit_w"]}" Y="{cc["y"]}" Width="{cc["colon_w"]}" Height="{cc["digit_h"]}" Alpha="255" Visible_Src="0" />',
@@ -1003,10 +1023,10 @@ def build_project(cfg: dict) -> tuple[Path, Path, Path]:
     print(f"[OK] AOD measured OPR: {aod_opr:.2f}%")
 
     showcase_map = {
-        "preview_night_cyan_v1.2": comp_night,
-        "preview_day_pink_v1.2": comp_day,
-        "preview_red_zone_v1.2": comp_redzone,
-        "preview_aod_v1.2": comp_aod,
+        "preview_night_cyan_v1.2.1": comp_night,
+        "preview_day_pink_v1.2.1": comp_day,
+        "preview_red_zone_v1.2.1": comp_redzone,
+        "preview_aod_v1.2.1": comp_aod,
     }
     sha_lines = [f"{hashlib.sha256(rel_bin.read_bytes()).hexdigest()}  {rel_bin.name}"]
     for stem_s, im_s in showcase_map.items():

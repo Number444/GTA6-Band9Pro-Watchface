@@ -2,7 +2,7 @@
 
 **Project Root:** `D:\Agent Space\GTA6-Band9Pro-Watchface`  
 **HTML Source Reference:** `C:\Users\Administrator\.gemini\antigravity\brain\d60058b2-8385-4ea2-bad8-f603579af5ce\gta6-watchface-preview.html`  
-**Status:** `v1.2.0` Released (EasyFace v4.51 pure-XML `.bin` verified on physical Mi Band 9 Pro; Route 2 Lua remains deferred because `Compiler.exe` lacks `luac`).
+**Status:** `v1.2.1` Released (EasyFace v4.51 pure-XML `.bin` verified on physical Mi Band 9 Pro; Route 2 Lua remains deferred because `Compiler.exe` lacks `luac`).
 
 ---
 
